@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东阳光的算力卖给了谁？从两份合同追到米哈游天命</title>
+<meta name="description" content="逐一核对 63 份登记证明与 78 份附件，检验米哈游天命的客户假说，追查庆阳的服务器、算力卡和设备供应商。含原图节选、可交互的色块对照和复核代码。">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="assets/mark.svg"></head>
+<body id="top"><div id="progress"></div>
+<header><a class="brand" href="#top"><img src="assets/mark.svg" width="33" height="33" alt="">算力档案</a><span>公开资料调查　/　第一期</span><a class="git" href="https://github.com/be4e5dc9-ai/compute-contracts">GitHub 仓库 ↗</a></header>
+<main>
+<div class="hero"><div><div class="kicker"><i></i> 商业调查　 /　2026.12.26</div>
+<h1>东阳光的算力<br>卖给了谁？</h1>
+<div class="stand">从两份合同追到米哈游天命</div>
+<p>一张债务人清单遮掉了公司名，却留下了合同编号。沿着这个编号，能不能找到东阳光三笔百亿订单背后的客户？</p>
+<div class="meta">63 份登记证明　·　78 份附件　·　<a href="#method">动手比对色块 ↓</a></div></div>
+<img class="cover" src="assets/cover.svg" alt="示意图，两组被遮挡的文字与服务器机柜，代表合同和设备两条调查线索"></div>
+<div class="layout">
+<aside><nav><b>阅读目录</b>
+<a href="#orders">01　百亿订单</a><a href="#contract">02　追踪合同号</a><a href="#method">03　检验公司名</a><a href="#people">04　同名的分量</a><a href="#hardware">05　服务器与卡</a><a href="#supply">06　谁在供货</a><a href="#sources">07　资料与复核</a>
+</nav></aside>
+<article>
+<div class="lead"><b>调查结论</b>
+<p><strong>上海米哈游天命科技有限公司是三家候选中与两份合同附件最吻合的一家。</strong>其中一份登记明写“A公司”。另一份是液冷合同，能否对应公告中的 B，仍缺一个直接连接。C 的客户尚无法辨认。</p>
+<p>设备清单能确认高速以太网设备，支持把八卡 HGX B300 列为核查对象。具体 GPU、整机厂和实际进口商仍无直接凭证。</p></div>
+<section id="orders"><div class="kicker">01 / 公告</div><h2>三笔合同，三个代称</h2>
+<p>2026 年 5 月到 7 月，广东东阳光科技控股股份有限公司（600673）接连披露三笔大单。负责交付的是控股子公司<strong>东莞东阳光云智算科技有限公司</strong>，下文简称东莞云智算。它采购、部署服务器，客户验收后按月支付算力服务费。要找的是向它购买服务的合同主体，至于谁最终使用这些计算资源，还要另找证据。</p>
+<div class="viz"><h3>三单预计含税总额合计 390–460 亿元</h3>
+<small>实色表示区间下限，斜线延伸至上限。点击代称查公告。</small>
+<div class="bar"><a href="https://static.cninfo.com.cn/finalpage/2026-05-06/1225277440.PDF">A ↗</a><time>05.06</time><i style="--a:84.21052631578948%;--b:100%"></i><b>160–190</b></div><div class="bar"><a href="https://static.cninfo.com.cn/finalpage/2026-06-02/1225344649.PDF">B ↗</a><time>06.02</time><i style="--a:52.631578947368425%;--b:63.15789473684211%"></i><b>100–120</b></div><div class="bar"><a href="https://static.cninfo.com.cn/finalpage/2026-07-11/1225420208.PDF">C ↗</a><time>07.11</time><i style="--a:68.42105263157895%;--b:78.94736842105263%"></i><b>130–150</b></div>
+</div>
+<p>这三个字母最容易误导人。B 和 C 公告都特意说明它们只是代称。仅凭字母不同，无法断定有三个独立买家。反过来，两张清单上的遮挡相似，也不足以把三笔生意归给一家公司。</p>
+<p><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=22">半年报第 22 页</a>给出了独立的时间参照。上半年落地两笔五年期订单，合计约 260–310 亿元，恰好等于 A 与 B 的金额区间相加。7 月另增一笔 130–150 亿元。上半年已确认的算力服务订单收入只有 6,034.18 万元。</p>
+<p>到 9 月末，<a href="https://static.cninfo.com.cn/finalpage/2026-10-23/1225617273.PDF#page=7">三季报第 7 页</a>披露了三组数。前九个月算力相关业务收入约 6.92 亿元，期末相关资产 196.53 亿元，已收客户相关款项 117.62 亿元。把五年预计合同额当成米哈游已经支付的钱，会同时误读付款方、时间和会计口径。</p></section>
+<section id="contract"><div class="kicker">02 / 登记</div><h2>先找合同号，再找名字</h2>
+<p>算力服务有未来五年的应收账款，东莞云智算把部分收款权质押给融资机构。登记要描述质押的对象，有时就留下了公告里没有的合同编号。</p>
+<h3>第一条线索　A 和 0005 在同一句里</h3>
+<p>8 月 21 日，芯鑫融资租赁集团的变更登记把“A公司”、<code>HT-20260430-0005</code>、补充协议 <code>BG-20260602-0005</code> 和采购订单 2 写进同一段。这是把 0005 对应到 A 公告的最强依据。公告本身未列合同号，仍需假定两处“A公司”指代一致。</p>
+<figure><a href="assets/anchor.png" class="zoom" aria-label="查看大图，芯鑫变更登记第 2 页，A 公司和 0005 同列。"><img src="assets/anchor.png" alt="芯鑫变更登记第 2 页，A 公司和 0005 同列。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D112</a>　芯鑫变更登记第 2 页，A 公司和 0005 同列。</figcaption></figure>
+<p>沿 0005 回查 5 月 22 日的兴业金租登记，找到了订单 1。质押物清单左栏是同一份框架合同，中栏是融资机构要识别的应收账款债务人，右栏金额为 80.4864 亿元。中栏被遮挡的两行字，成为第一次检验的对象。</p>
+<figure><a href="assets/first.png" class="zoom" aria-label="查看大图，兴业金租初始登记第 2 页，同号合同下的采购订单 1。"><img src="assets/first.png" alt="兴业金租初始登记第 2 页，同号合同下的采购订单 1。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D003</a>　兴业金租初始登记第 2 页，同号合同下的采购订单 1。</figcaption></figure>
+<figure><a href="assets/debtor.png" class="zoom" aria-label="查看大图，质押物清单局部。中栏是被遮挡的债务人名称。"><img src="assets/debtor.png" alt="质押物清单局部。中栏是被遮挡的债务人名称。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D033</a>　质押物清单局部。中栏是被遮挡的债务人名称。</figcaption></figure>
+<details><summary>为什么 20 份提到 0005 的登记只能按订单核算？</summary>
+<p>在登记正文里检索完整编号，共有 20 条。D003、D004 对应 80.4864 亿元，后续 D005、D006 变为 98.304 亿元。D018–022、D105–107 中也反复出现后一个金额。另有 D111、112、115、117、120、125、128、129 八份都写着订单 2 和 58.296 亿元。不同融资合同可以覆盖同一批应收款。</p>
+<p>按订单各取一次，98.304 ＋ 58.296 ＝ 156.60 亿元，仍比公告下限少 3.40 亿元。现有登记还不足以解释整份框架的金额，差额原因待查。<a href="data/ledger.csv">下载 63 份登记的金额与合同号</a></p></details>
+<h3>第二条线索　0025 的两种身份</h3>
+<p>12 月 23 日，基石国际融资租赁的两份附件给了更好的交叉检验机会。一份列出 32 台设备对应的下游客户，另一份列出应收账款债务人。两张表都能读到 <code>HT-20260601-0025</code>，名称一处横排，另一处分三行。</p>
+<div class="pair"><div><figure><a href="assets/customer.png" class="zoom" aria-label="查看大图，租赁清单的下游客户栏。"><img src="assets/customer.png" alt="租赁清单的下游客户栏。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D205</a>　租赁清单的下游客户栏。</figcaption></figure><figure><a href="assets/agreement.png" class="zoom" aria-label="查看大图，同栏下方的框架补充协议。"><img src="assets/agreement.png" alt="同栏下方的框架补充协议。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D205</a>　同栏下方的框架补充协议。</figcaption></figure></div><figure><a href="assets/pledge.png" class="zoom" aria-label="查看大图，质押清单的基础合同及债务人栏。"><img src="assets/pledge.png" alt="质押清单的基础合同及债务人栏。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D207</a>　质押清单的基础合同及债务人栏。</figcaption></figure></div>
+<p>再翻到同一笔业务的续页，能读到“补充协议（伍）”“附件 4”“采购订单 4”和“32 台”。这是 0025 下的订单序号。把它解作第四份百亿合同，就会多算一单。</p>
+<details><summary>展开看订单 4 与 32 台设备的对应关系</summary><figure><a href="assets/order.png" class="zoom" aria-label="查看大图，登记正文将补充协议（伍）与订单 4 相连。"><img src="assets/order.png" alt="登记正文将补充协议（伍）与订单 4 相连。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D203</a>　登记正文将补充协议（伍）与订单 4 相连。</figcaption></figure> <figure><a href="assets/order4.png" class="zoom" aria-label="查看大图，租赁物清单续页局部。"><img src="assets/order4.png" alt="租赁物清单续页局部。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D206</a>　租赁物清单续页局部。</figcaption></figure></details>
+<p>7 月 6 日，苏银金租已在 D029 中引用 0025，称其为框架合同。8 月 10 日的变更登记 D030 明写《算力服务（液冷）采购合同》和采购订单 1。前后用词有变化，编号始终一致。</p>
+<figure><a href="assets/liquid.png" class="zoom" aria-label="查看大图，苏银变更登记第 2 页，液冷合同和订单编号均可辨认。"><img src="assets/liquid.png" alt="苏银变更登记第 2 页，液冷合同和订单编号均可辨认。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D030</a>　苏银变更登记第 2 页，液冷合同和订单编号均可辨认。</figcaption></figure>
+<div class="note"><b>为什么暂时把 0025 放在 B 名下？</b><p>编号里的 6 月 1 日紧邻 B 公告，首次可见登记早于 C 的 7 月 10 日生效日，且半年报确认上半年有两笔大单。这些都支持 B。但编号日期未必是签约日期，附件里也没找到 B 公告特有的 10% 预付款条款。0025 仍可能属于另一笔业务。</p></div>
+<p>D016 还并列了另一份液冷合同 <code>HT-20260605-0024</code>。两份合同一起质押，不能推出买方相同，也不能把剩下的 0024 填给 C。要追 C，可以拿 7 月 10 日生效和特定违约情形下合同总额 50% 的违约金条款，去核对带有甲方名称的订单首页或补充协议。</p></section>
+<section id="method"><div class="kicker">03 / 图像检验</div><h2>“天命”这两个字能对上吗？</h2>
+<p>把待检验的公司名分成三段。<strong>上海米哈游</strong>是待检验的前五字，<strong>科技有限公司</strong>是常见后缀，真正区分主体的只剩中间两个字。根据<a href="https://company.cnstock.com/company/scp_gsxw/202310/5136354.htm">上海证券报的工商变更报道</a>，天命、影铁、璃月三家公司拥有相同的前缀和后缀，字数也都一样。</p>
+<p>马赛克会丢失笔画，很多不同的字能产生相近色块。这里从候选文字出发，用同版字体和字距模拟遮挡，再测量与原图的差异。这样可以检验猜想，无法凭空读回原文。</p>
+<div class="viz" id="lab"><h3>切换候选，比较第六、七字</h3><small>上海米哈游<span id="choice">天命</span>科技有限公司　·　同一行的误差越低越接近</small>
+<div id="tabs" role="group" aria-label="选择公司名称中间两字"><button aria-pressed="true">天命</button><button aria-pressed="false">影铁</button><button aria-pressed="false">璃月</button></div>
+<div id="matrix" aria-live="polite"></div><small>两边使用同一对比度。不同图片的网格和字体不同，请在同一份附件内比较三个候选。</small></div>
+<table><thead><tr><th>局部误差</th><th>D033</th><th>D205</th><th>D207</th></tr></thead><tbody><tr><th>天命</th><td>14.36</td><td>3.62</td><td>2.76</td></tr><tr><th>影铁</th><td>31.56</td><td>10.33</td><td>20.12</td></tr><tr><th>璃月</th><td>32.86</td><td>11.54</td><td>22.85</td></tr></tbody></table>
+<p>在三张图上，天命的局部均方根误差（RMSE）都是三个候选中最低的。再允许每个候选各自调整位置、字距和字号，比较包含差异字的整行，排名依旧。尤其值得看的是 D207，第二行从“天命”起笔，少了前五字造成的相似性。</p>
+
+<p>在公司全称以外，D205、D207 的框架补充协议里还有一处短名称。明文可见“与东阳光关于”和“之框架补充协议”。把“米哈游”和“算力合作”分别放进两处空缺，模拟色块也接近原图。两处短名和长名称相互支持，但基石的两份附件来自同一笔业务，不能当成两家独立机构的确认。</p>
+<div class="extra" id="short"></div>
+<details><summary>复核方法、120 种字序与可能的误判</summary>
+<p>D033 以约 20 像素为一个色块，在第一行前 17 列按“上海米哈游”调校，末 8 列留作局部比较。D205、D207 以 9 像素为格，从格子内部取中位数，用高分辨率字形的分块均值模拟。D205 可用上一行明文“科技有限公司”校准，同位置后缀灰度的相关系数约 0.9998。这项检查只验证版式。</p>
+<p>作为压力测试，固定首尾和排版，把“米哈游天命”五个字的 120 种顺序逐一代入。三张图里原顺序都排第一。D205 全行比较中，第一名 2.37，第二名 2.64，差距并不大。字序测试使用了同一组字，且调参时已知道候选，不能换算成命中概率。</p>
+<p>三个真实候选都在米哈游体系内，无法排除其他同长度企业。首五字假设、字体、压缩和笔刷边缘都会影响结果。其他公司只要在相同规则下拟合得更好，就值得重做判断。<a href="data/permutations.csv">查看全部排列</a> · <a href="https://github.com/be4e5dc9-ai/compute-contracts/tree/main/method">代码与参数</a></p></details></section><section id="people"><div class="kicker">04 / 旁证</div><h2>两处“曹默渐”能说明什么？</h2>
+<p>一张读者提供的拼图把工商资料与云游戏专利放在一起。沿着图中的名字和专利号回查，能够在两类公开文件里找到同样的三个字。</p>
+<div class="twins"><div><small>东阳光股东会资料　/　2026</small><h3>上海东阳光云智算数据服务有限公司</h3><p>法定代表人　<mark>曹默渐</mark></p><a href="https://static.cninfo.com.cn/finalpage/2026-07-04/1225408626.PDF#page=52">第一次临时股东会议案二十一 ↗</a></div><div><small>米哈游天命专利申请　/　2022</small><h3>缓存容器的调整方法、图像渲染方法及装置</h3><p>发明人　　　<mark>曹默渐</mark></p><a href="https://patents.google.com/patent/CN114780206A/zh">CN114780206A ↗</a></div></div>
+<p>股东会材料第 52–53 页确认，上海公司由东莞云智算持股 100%。专利记录中，上海米哈游天命科技有限公司还在<a href="https://patents.google.com/patent/CN114011079A/zh">云游戏登录</a>和<a href="https://patents.google.com/patent/CN116701285A/zh">远程访问控制</a>两件申请里列有同名发明人。三件申请横跨 2021 至 2023 年。</p>
+<p>这条线索早在 6 月就有<a href="https://xueqiu.com/4898927513/395470847">公开讨论</a>。它能解释为什么要检验米哈游这个候选。公开文件没有给出连接两边的任职履历，专利署名也无法证明当前劳动关系。即使同名者确为一人，仍不能凭履历确认采购合同、股权关系或算力最终用途。拼图中的重名人数没有可复核的查询条件，本文不据此计算概率。</p></section>
+<section id="hardware"><div class="kicker">05 / 硬件</div><h2>从 1,024 个编号到 800G 光模块</h2>
+<p>在庆阳，服务器和网络设备分别登记，关键是先把它们放回同一笔融资。D107 把尾号 209、287、298 的融资租赁合同与 0005 订单 1 联系起来。209 的清单写着组网设备，287 和 298 的清单列出服务器。这能解释为什么值得一起看，尚不能推出每台交换机接到了哪台服务器。</p>
+<figure><a href="assets/bridge.png" class="zoom" aria-label="查看大图，登记第 2 页，上半段列三份融资合同，下半段列采购订单 1。"><img src="assets/bridge.png" alt="登记第 2 页，上半段列三份融资合同，下半段列采购订单 1。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D107</a>　登记第 2 页，上半段列三份融资合同，下半段列采购订单 1。</figcaption></figure>
+<h3>服务器分了哪些批次？</h3>
+<p>按固定资产编号首尾展开，0005 订单 1 相关的 12 批从 YZS00001 连到 YZS01024，登记租赁财产价值合计 67.616 亿元。按编号摊算，均值随批次上升。每个编号是否真的交付、每台装了几张卡，还要看验收记录。</p>
+<div class="viz"><h3>同一段连续编号，四档登记均值</h3><small>按编号顺序分组　/　单位为万元每编号</small><div class="bar price"><time>00001–00256</time><span>256 个</span><i style="--a:67.44186046511628%;--b:0%"></i><b>580</b></div><div class="bar price"><time>00257–00440</time><span>184 个</span><i style="--a:69.76744186046511%;--b:0%"></i><b>600</b></div><div class="bar price"><time>00441–00912</time><span>472 个</span><i style="--a:79.06976744186046%;--b:0%"></i><b>680</b></div><div class="bar price"><time>00913–01024</time><span>112 个</span><i style="--a:100%;--b:0%"></i><b>860</b></div>
+<small>用每批租赁财产价值除以当批编号数，未取得逐台采购发票。</small></div>
+<p>其余编号要分开看。苏银的 129 个编号包括 YZS10001–10128 和额外一个 YZS11001，另列配网设备。浦银六批覆盖 YZS20001–20528 共 528 个编号，规格栏已写成星号，识别码只反复露出 D000。基石另有 YZS30001–30032。四组合计 1,713 个不同编号，其中有客户未明的批次，<strong>不能把 1,713 台或乘以八得到的卡数都归给米哈游</strong>。<a href="data/servers.csv">逐批核对 21 行记录</a></p>
+<h3>最清楚的型号出现在交换机一栏</h3>
+<div class="pair"><figure><a href="assets/network.png" class="zoom" aria-label="查看大图，首批组网清单第 1 至 10 项。"><img src="assets/network.png" alt="首批组网清单第 1 至 10 项。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D134</a>　首批组网清单第 1 至 10 项。</figcaption></figure><figure><a href="assets/switch.png" class="zoom" aria-label="查看大图，第二批组网清单第 3 项列出三层交换机。"><img src="assets/switch.png" alt="第二批组网清单第 3 项列出三层交换机。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D153</a>　第二批组网清单第 3 项列出三层交换机。</figcaption></figure></div>
+<p>在两批清单里，S9867-128DH 对应编号 ZW00001–00080 和 ZW00220–01067。按连续编号各算一台，分别是 80 和 848，合计 928。<a href="https://www.miit.gov.cn/jgsj/waj/gzdt/art/2026/art_71f9d7d43fac43019f64ad71af867b2a.html">工信部目录第 25 项</a>将这一型号列为三层交换机，企业为<strong>北京亿联深算科技有限公司</strong>。这个关联只能落实到型号，无法据此确认它直接向东莞云智算供货。</p>
+<p>同一批材料出现 H3C S6850、S9850 等型号，以及 400G QSFP112、800G OSFP RHS VR8、200G 模块和 MPO 分支光纤。两批覆盖的资产范围不同，不能用 928 除以 1,024 去猜每台机器的端口数。<a href="data/network.csv">查看全部 54 行组网规格</a></p>
+<div class="viz"><h3>为什么 800G 仍然认不出 GPU？</h3>
+<div class="wiring"><div>800G OSFP<small>交换侧</small></div><svg viewBox="0 0 92 88" aria-hidden="true"><path d="M0 44 H24 Q46 44 46 22 Q46 11 61 11 H92 M24 44 Q46 44 46 66 Q46 77 61 77 H92" fill="none" stroke="currentColor" stroke-width="2"/></svg><div>400G<br>400G</div></div>
+<small>一种可能的分拆方式，依据 <a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/network-logical-architecture">NVIDIA 参考网络</a>绘制。没有实测接线图，模块可以分别属于不同网络。</small></div>
+<p><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components">NVIDIA HGX B300 参考设计</a>每台搭配 8 张 GPU，单 GPU 网络带宽可由两路 400Gb/s 组成。液冷整机也有现成例子，如<a href="https://www.supermicro.com/en/products/system/gpu/4u/sys-422gs-nb3rt-lcc">超微 SYS-422GS-NB3RT-LCC</a>。但<a href="https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html">DGX B200</a>、<a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">DGX H200</a>也提供 400G 连接，其他平台同样可以部署高速以太网。液冷字样来自 0025，不能挪用来认定 0005 的散热方式。</p>
+<p>价格给了第二个筛选条件。<a href="https://static.nfnews.com/content/202605/30/c12481623.html?enterColumnId=44398">南方都市报 5 月的市场走访</a>把八卡 B300 的当时报价放在约 700 万元。0005 早中批次登记均值为 580 万至 680 万元，数量级接近。但零散报价、批量合同和融资登记价值不可直接互换，也缺同口径 B200 报价。<strong>八卡 HGX B300 值得优先核查，现有资料无法确认芯片来自英伟达。</strong>要算出可用算力，还需要型号、卡数、计算精度与实际运行情况。</p></section>
+<section id="supply"><div class="kicker">06 / 供货</div><h2>谁卖了服务器，谁负责进口？</h2>
+<p>一台服务器可以经过制造商、进口方、境内经销商和融资租赁公司，最后交给机房托管。现有清单主要记录境内采购和融资。把交易角色分开，才能看出证据在哪里中断。</p>
+<div class="chain"><div>进口主体<small>尚无报关凭证</small></div><span>⇢</span><div>设备供应商<small>YS · KH · PX</small></div><span>→</span><div>东莞云智算<small>采购与部署</small></div><span>→</span><div>服务客户<small>天命为候选</small></div></div>
+<h3>YS 和 KH 只能保留为合同代码</h3>
+<p>5 月的 <code>YZS-YS-20260518</code> 供应商栏几乎空白，8 月的 <code>YZS-KH-20260806</code> 留下少量色块。采购编号作为批次标识很有用，两字母本身却可以对应大量公司，甚至未必是名字缩写。</p>
+<details><summary>对照首批 YS 和第十二批 KH 的供应商栏</summary><figure><a href="assets/ys.png" class="zoom" aria-label="查看大图，YZS00001 起的首批服务器。"><img src="assets/ys.png" alt="YZS00001 起的首批服务器。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D031</a>　YZS00001 起的首批服务器。</figcaption></figure> <figure><a href="assets/kh.png" class="zoom" aria-label="查看大图，最后 40 个编号，合计 34,400 万元。"><img src="assets/kh.png" alt="最后 40 个编号，合计 34,400 万元。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D143</a>　最后 40 个编号，合计 34,400 万元。</figcaption></figure></details>
+<h3>PX 留下了一条可检验的公司名线索</h3>
+<div class="shelf"><figure><a href="assets/supply.png" class="zoom" aria-label="查看大图，供应商及采购号。"><img src="assets/supply.png" alt="供应商及采购号。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D205</a>　供应商及采购号。</figcaption></figure><div><p>D205 的“设备采购合同及编号”栏可见“与供应商”和 <code>YZS-PX-20261012</code>。把遮挡处按原行宽拆开，分别尝试“湖北浦”“象科技发展有限”“公司于”。连读得到的供应商候选是<strong>湖北浦象科技发展有限公司</strong>。</p>
+<p><a href="https://www.shuididp.cn/yp-a5e906c3ee23bdd7d86ac0f3b3eab901.html">企业信息页</a>显示，湖北浦象成立于 2026 年 9 月 23 日，统一社会信用代码为 91420500MAKP5LMK43。若按编号中的日期理解，距 10 月 12 日为 19 天。经营范围含人工智能硬件销售、货物进出口。</p>
+<p>以下是逐行调整排版后的拟合，缺少足够的同长度供应商对照，可信度低于下游名称检验。登记日期和经营范围只能说明时间及业务类型相容。</p></div></div>
+<div class="extra" id="px"></div>
+<h3>另一家融资机构也写了 PX</h3>
+<p>浦银 11 月 18 日的登记 D130 说有 64 台，正文只写 YS。附件 D174 到第 17 行却切换到同一个 PX 合同号，最后一行是第 64 行，页脚数量又写成 88。逐项核对可见，YZS20465 到 YZS20528 连续覆盖 64 个编号。故按 64 行计算，同时保留冲突。</p>
+<figure><a href="assets/split.png" class="zoom" aria-label="查看大图，第 2 页，编号 YZS20481 开始出现 PX。"><img src="assets/split.png" alt="第 2 页，编号 YZS20481 开始出现 PX。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D174</a>　第 2 页，编号 YZS20481 开始出现 PX。</figcaption></figure> <figure><a href="assets/total.png" class="zoom" aria-label="查看大图，第 7 页，末行 64 和合计栏的 88 互相冲突。"><img src="assets/total.png" alt="第 7 页，末行 64 和合计栏的 88 互相冲突。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D174</a>　第 7 页，末行 64 和合计栏的 88 互相冲突。</figcaption></figure>
+<p>还有一项金额交叉检查。取基石两页清单 32 行的原值栏，用可见资产编号的数字作为字形样本。统一位置后，最匹配的前三组数字依次为 13、000、000。合计栏独立比较，前三位最接近 416。按相同单价和常规千分位格式推算，每台约 1,300 万元。</p>
+<details><summary>展开原值栏、合计栏与数字检验</summary><div class="pair"><figure><a href="assets/price.png" class="zoom" aria-label="查看大图，租赁物资产原值栏。"><img src="assets/price.png" alt="租赁物资产原值栏。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D205</a>　租赁物资产原值栏。</figcaption></figure><figure><a href="assets/sum.png" class="zoom" aria-label="查看大图，续页末两行及合计。"><img src="assets/sum.png" alt="续页末两行及合计。" loading="lazy"></a><figcaption><a class="ref" href="#sources">D206</a>　续页末两行及合计。</figcaption></figure></div><p>逐行按同排编号校准，首两位在 10–99 中比较，13 的误差为 0.589，次选 15 为 2.519。合计前三位在 100–999 中比较，416 为 0.429，次选 418 为 1.721。该模型假定同版同价。<a href="https://github.com/be4e5dc9-ai/compute-contracts/blob/main/method/price.py">复核数字脚本</a></p></details>
+<div class="math"><small>基石 · D205、D206　/　推算资产原值</small><b>32 × 1,300 万 ＝ 4.16 亿元</b><small>浦银 · D174　/　按前 16 台沿用上批 YS 均值估算</small><b>16 × 1,200 万 ＋ 48 × 1,300 万 ＝ 8.16 亿元</b></div>
+<p>第二个等式与附件合计吻合，支持按合同分段的解释。多组价格也能凑出相同总额，算式不能证明供货人身份。基石另列租赁财产价值 3.04 亿元，关联质押登记列主合同金额 6.08 亿元、质押财产价值 12.672 亿元。它们各有含义，也没有理由把全部应收款均摊到这 32 台。</p>
+<h3>托管方有明文，进口方仍空缺</h3>
+<p>基石 D202 写明设备在甘肃庆阳。<a href="https://static.cninfo.com.cn/finalpage/2026-12-02/1225701484.PDF#page=4">东阳光 12 月股东会材料第 4–6 页</a>披露，东莞云智算及旗下二号、五号公司与<strong>庆阳秦阳信息科技有限公司</strong>已有 IDC 服务合同，新议案还涉及 12 个月内不超过 7 亿元的机房托管和配套服务。该材料能确认托管业务关系，无法定位每一台设备。</p>
+<div class="note"><b>目前可确认的进口商为零家。</b><p>湖北浦象是供应商候选，北京亿联深算对应交换机型号，庆阳秦阳提供 IDC 服务，基石、兴业、苏银、浦银和芯鑫在材料中承担融资相关角色。没有一份现有材料把进口报关主体与这些设备的序列号或具体批号直接相连。货物进出口经营范围也无法证明发生了某一笔进口。</p></div>
+<p>这项调查有三个可以影响结论的证据缺口。带甲方名称和合同号的订单能核实客户，带 YZS 编号的验收单或设备管理记录能确认整机与 GPU，能与该批设备相互核验的报关单、提单和贸易发票才可能指明进口方。</p></section><section id="sources"><div class="kicker">07 / 开放资料</div><h2>回到每一份原件</h2>
+<p>本次核查覆盖三份中登网导出包，登记日期截至 2026 年 12 月 23 日。141 份文件按 SHA-256 去重后有 123 份。D 编号为本文索引，首位代表压缩包，后两位是包内顺序。重复附件只计一次图像证据。不同登记即使文件不同，也可能覆盖相同应收款。</p>
+<p>登记来自读者提供的导出文件，未向<a href="https://www.zhongdengwang.org.cn/">动产融资统一登记公示系统</a>独立验真。填表人对登记内容负责。哈希值只能检查文件是否一致。本站保留必要的遮挡局部，不分发完整档案、账户、完整印鉴或原始拼图。全部图表为本文整理，图像模拟均另标。</p>
+<div class="viz"><label for="lookup">检索 141 份文件</label><input type="search" id="lookup" placeholder="输入 D205、登记编号或附件名" autocomplete="off"><div id="count" aria-live="polite"></div><div id="matches"></div></div>
+<div class="downloads"><a href="data/manifest.csv" download>原件索引 · 141 份 ↓</a><a href="data/ledger.csv" download>登记字段 · 63 行 ↓</a><a href="data/servers.csv" download>服务器 · 21 批 ↓</a><a href="data/network.csv" download>组网清单 · 54 行 ↓</a><a href="data/permutations.csv" download>字序实验 · 120 行 ↓</a><a href="https://github.com/be4e5dc9-ai/compute-contracts/tree/main/method">复核代码 ↗</a></div>
+<h3>公告、专利与技术资料</h3>
+<ol><li><a href="https://static.cninfo.com.cn/finalpage/2026-05-06/1225277440.PDF">东阳光临 2026-40 号 · A 框架 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-06-02/1225344649.PDF">临 2026-48 号 · B 合同 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-07-11/1225420208.PDF">临 2026-67 号 · C 合同 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=22">2026 年半年度报告 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-10-23/1225617273.PDF#page=7">2026 年第三季度报告 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-07-04/1225408626.PDF#page=52">第一次临时股东会材料 ↗</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2026-12-02/1225701484.PDF#page=4">第三次临时股东会材料 ↗</a></li><li><a href="https://company.cnstock.com/company/scp_gsxw/202310/5136354.htm">上海证券报 · 米哈游旗下公司 ↗</a></li><li><a href="https://patents.google.com/patent/CN114011079A/zh">CN114011079A ↗</a></li><li><a href="https://patents.google.com/patent/CN114780206A/zh">CN114780206A ↗</a></li><li><a href="https://patents.google.com/patent/CN116701285A/zh">CN116701285A ↗</a></li><li><a href="https://www.shuididp.cn/yp-a5e906c3ee23bdd7d86ac0f3b3eab901.html">水滴点评 · 湖北浦象企业信息 ↗</a></li><li><a href="https://www.miit.gov.cn/jgsj/waj/gzdt/art/2026/art_71f9d7d43fac43019f64ad71af867b2a.html">工信部 · 交换机目录第 25 项 ↗</a></li><li><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components">NVIDIA · HGX B300 组件 ↗</a></li><li><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/network-logical-architecture">NVIDIA · 网络逻辑架构 ↗</a></li><li><a href="https://www.supermicro.com/en/products/system/gpu/4u/sys-422gs-nb3rt-lcc">Supermicro · 4U 液冷样机 ↗</a></li><li><a href="https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html">NVIDIA · DGX B200 ↗</a></li><li><a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">NVIDIA · DGX H100/H200 ↗</a></li><li><a href="https://static.nfnews.com/content/202605/30/c12481623.html?enterColumnId=44398">南方都市报 · 服务器报价走访 ↗</a></li></ol>
+<p class="close">本文为独立资料核查，未得到交易双方对匿名客户的确认。若有能核对编号的新证据，欢迎在 <a href="https://github.com/be4e5dc9-ai/compute-contracts/issues">GitHub 提交更正</a>，请先移除个人信息、完整印鉴和账户信息。</p></section>
+</article></div>
+</main><footer><span>算力档案　/　2026.12.26</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="viewer"><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><img alt=""><p></p></dialog>
+<script src="data/grids.js"></script><script src="data/registry.js"></script><script src="main.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+# 东阳光的算力卖给了谁？
+
+[阅读调查博客](https://be4e5dc9-ai.github.io/compute-contracts/) · [提交勘误](https://github.com/be4e5dc9-ai/compute-contracts/issues)
+
+本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
+
+## 阅读与重算
+
+网站采用纯静态 HTML、CSS 和 JavaScript。下载后打开 index.html 即可离线阅读，外部来源需联网。GitHub Pages 从 main 分支根目录发布。
+
+仅用 Python 标准库即可重算公开采样的误差、金额与编号，检查索引、重复值和字序排名。
+
+```sh
+python method/check.py
+```
+
+| 文件 | 核查内容 |
+| --- | --- |
+| [manifest.csv](data/manifest.csv) | 三包文件名、登记号、SHA-256 和相同内容首次出现位置。编号列带 ID 前缀，避免电子表格丢失末位 |
+| [ledger.csv](data/ledger.csv) | 63 份登记的选取字段，金额为人民币元，同一应收款可能反复出现。合同号列仅提取正文中符合规则的部分 HT、YZS 号，空白不表示没有合同 |
+| [servers.csv](data/servers.csv) | 21 批资产的手工归组。YZS11001 单独计入。均值仅用于比较，部分订单关系来自关联质押 |
+| [network.csv](data/network.csv) | 两批 54 行设备规格转录，缺失数量不按零处理 |
+| [grids.js](data/grids.js) | 三张图的局部采样与模拟值，另列 D205 的供应商和协议短语 |
+| [permutations.csv](data/permutations.csv) | 五个中间字重排，分数为整行或整栏的 RMSE，与网页局部误差取样范围不同 |
+
+## 有原件时重做图像实验
+
+原件由资料提供人从动产融资统一登记公示系统导出，本站未另行向系统验真。D 后第一位是包号，后两位为 ZIP 条目顺序。包 0 文件名为“本页所有登记证明文件及相关附件.zip”，另两包在扩展名前加空格与 (1)、(2)。本文只引用必要的页面局部，不提供包含账号、完整印章等内容的原包。
+
+在 Windows 上使用 Python 3，安装 numpy、scipy、opencv-python、Pillow、PyMuPDF，需系统已有 simfang.ttf、STFANGSO.TTF、simsun.ttc。替换下列路径为个人持有的三包所在目录。ledger.py 和 grids.py 将重新生成对应数据文件。字体与库版本差异可能造成小幅变化。
+
+```sh
+python method/ledger.py "原包目录"
+python method/verify.py "原包目录"
+python method/grids.py "原包目录"
+python method/price.py "原包目录"
+```
+
+verify.py 对 D033 校准前五字后比较末两字，D205 取固定的两行色块，D207 比较中间一行的前四列。grids.py 另为 D205 的供应商和简称分别调校，协议简称使用三行色块，和 verify.py 的两行固定参数检查不同。原始像素以深色为正，展示时同步拉伸对比度，计算分数时不拉伸。各次比较均属于事后检验，没有对所有企业进行盲测，不能将误差解读为概率。price.py 以同版数字为模板，对 32 行和合计分别比较。
+
+## 使用与更正
+
+原创网页代码、插图、分析脚本和整理的数据按 [MIT 许可](LICENSE) 发布。原创文章采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，署名“算力档案”并链接本文。以上许可不涵盖第三方资料、公告、原始文件或引文截图，权利由各自权利人保留。勘误请说明资料编号、页码和可公开验证的依据，勿在公开讨论中上传未脱敏的材料。
