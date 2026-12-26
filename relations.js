@@ -15,6 +15,27 @@ const cr = 'https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_';
 const sd = 'https://www.shuididp.cn/yp-';
 const cite = (image,label,url) => ({image:'assets/'+image+'.png',label,url});
 const documents = {
+  a: cite('evidence/order-a','5 月 6 日公告 · A 框架，第 1 页',cn+'2026-05-06/1225277440.PDF#page=1'),
+  b: cite('evidence/order-b','6 月 2 日公告 · B 合同，第 1 页',cn+'2026-06-02/1225344649.PDF#page=1'),
+  c: cite('evidence/order-c','7 月 11 日公告 · C 合同，第 1 页',cn+'2026-07-11/1225420208.PDF#page=1'),
+  owner: cite('evidence/sh-owner','东阳光股东会材料 · 第 52 页表尾',cn+'2026-07-04/1225408626.PDF#page=52'),
+  rep: cite('evidence/sh-director','东阳光股东会材料 · 第 53 页表首',cn+'2026-07-04/1225408626.PDF#page=53'),
+  patent: cite('evidence/CN114780206A','CN114780206A · 申请人及发明人','https://patentimages.storage.googleapis.com/61/f2/58/4e007691008297/CN114780206A.pdf#page=1'),
+  game: cite('evidence/CN119299387A','CN119299387A · 云游戏专利申请','https://patentimages.storage.googleapis.com/ad/0c/15/8a062c4453b018/CN119299387A.pdf#page=1'),
+  anchor: cite('anchor','D112 · A 公司、0005 与订单 2','index.html#D112'),
+  first: cite('first','D003 · 兴业 133、0005 与订单 1','index.html#D003'),
+  debtor: cite('debtor','D033 · 订单 1 的债务人栏','index.html#D033'),
+  customer: cite('customer','D205 · 下游合同及客户栏','index.html#D205'),
+  pledge: cite('pledge','D207 · 0025 的债务人栏','index.html#D207'),
+  fourth: cite('order4','D206 · 续页中的订单 4','index.html#D206'),
+  liquid: cite('liquid','D030 · 液冷合同及订单 1','index.html#D030'),
+  bridge: cite('bridge','D107 · 兴业 287、298 与 0005','index.html#D107'),
+  syLease: cite('suyin-042','D042 · 苏银 0747 租赁清单','index.html#D042'),
+  syPledge: cite('suyin-046','D046 · 苏银 0747 质押清单','index.html#D046'),
+  lot031: {image:'assets/evidence/lot-031.jpg',label:'D031 · 兴业 133 号下的 YS',url:'index.html#D031'},
+  lot142: {image:'assets/evidence/lot-142.jpg',label:'D142 · 兴业 287 号下的 KH',url:'index.html#D142'},
+  lot143: {image:'assets/evidence/lot-143.jpg',label:'D143 · 兴业 298 号下的 KH',url:'index.html#D143'},
+  lot205: {image:'assets/evidence/lot-205.jpg',label:'D205 · 32 台设备与下游合同号',url:'index.html#D205'},
   director: cite('mo-director','2017 年报 · 毛杰简历，第 31 页',hkex+'SEHK/2018/0430/LTN20180430333.pdf#page=31'),
   shares: cite('mo-shares','2023 年通函 · 附录五注 7，第 93 页',hkex+'sehk/2023/0309/2023030901050_c.pdf#page=93'),
   old: cite('relations/old','江海股份 2012 年公告 · 第 3 页',cn+'2012-06-13/61129699.PDF#page=3'),
@@ -46,38 +67,95 @@ const nodes = {};
 function node(id,x,y,label,sub,title,note,refs,where=[]) {
   nodes[id]={id,x,y,label,sub,title,note,refs,where};
 }
-node('mo',0,0,'毛杰','Mo Kit','毛杰 · Mo Kit',
+// Keep the two appearances of the name separate, even when guesses are visible.
+node('inventor',0,0,'曹默渐','专利发明人','曹默渐 · 专利署名',
+ '图像渲染专利申请只列一位发明人。另一件云游戏专利申请也出现这个姓名。两份首页均未说明其是否在上海云智算任职。',['patent','game']);
+node('rep',1,0,'曹默渐','法定代表人','曹默渐 · 上海子公司法定代表人',
+ '把股东会材料第 52 页末行和第 53 页首行连起来读，能核对公司和法定代表人。文件未披露其在米哈游的履历。',['owner','rep']);
+node('sh',2,0,'上海云智算','上海子公司','上海东阳光云智算数据服务有限公司',
+ '股东会材料列出东莞云智算持股 100%，下一页写明法定代表人。三笔公告列明的服务提供方都是东莞公司。',['owner','rep']);
+node('mihoyo',1,1,'米哈游天命','客户候选','上海米哈游天命科技有限公司',
+ '公司全名能在专利申请人栏查到。登记中的债务人名称被遮挡，排版比对只能筛选候选。三笔公告都没有写出米哈游天命。',['patent','debtor','customer','pledge']);
+node('a',0,2,'A 框架','160–190 亿','A 框架 · 预计 160 至 190 亿元',
+ '5 月 6 日公告披露框架合同。D112 同段写出 A 公司与 0005，沿这个号码可以查到 YS 和 KH 两类采购代码。公告没有写出客户全名。',['a','anchor','first','bridge']);
+node('b',2,2,'B 合同','100–120 亿','B 合同 · 预计 100 至 120 亿元',
+ '6 月 2 日公告使用 B 代称。只有在 B 对应 0025 的假设成立时，才值得沿这条线查 YS 和 PX。尚无同时写出 B 和合同号的登记。',['b','liquid','customer']);
+node('c',1,2,'C 合同','130–150 亿','C 合同 · 预计 130 至 150 亿元',
+ '7 月 11 日公告列出 C，未给全名。现有材料不能把 C 单独对应到某个合同编号或采购批次。也不能只因代称不同就认定三家客户互不相同。',['c']);
+node('buyer',1,3,'东阳光云智算','东莞 · 采购方','东莞东阳光云智算科技有限公司',
+ '向上看三份算力服务公告，向下看融资登记。点 0005 或 0025，能查到哪些采购号和这份合同出现在同一组文件里。只有股权线带箭头。',['a','b','c','first','lot205']);
+node('f5',0,4,'合同 0005','订单 1、2','HT-20260430-0005',
+ 'D112 把 A 公司和订单 2 写在一起。设备线索来自同一框架下的订单 1，兴业 133 号对应 YS，287 和 298 号对应 KH。',['anchor','first','lot031','bridge','lot142','lot143']);
+node('f25',2,4,'合同 0025','订单 1、4','HT-20260601-0025',
+ '苏银 0747 的设备、应收清单可交叉查到 YS 与订单 1。基石的设备清单把 PX 与下游 0025 放在同一张表，续页写出订单 4。',['liquid','syLease','syPledge','lot205','px','fourth']);
+node('kh',0,5,'KH 采购','兴业金租','KH · 两批服务器',
+ '两份租赁清单可读到 YZS-KH-20260728 和 YZS-KH-20260806。D107 把它们的租赁合同号连到 0005 订单 1。供应商全名未公开。',['lot142','lot143','bridge']);
+node('ys',1,5,'YS 采购','销方未明','YS · 两份合同都有关联',
+ '先在兴业 133 号清单找到 0518，再在苏银 0747 号找到 0701。5 月已有 YS，早于鲲和、浦象成立。仅凭代码无法确认销方，更无法认定进口人。',['lot031','first','syLease','syPledge']);
+node('px',2,5,'PX 采购','基石 · 32 台','PX · 32 台设备的采购栏',
+ '从同一张表的左栏读 YZS-PX-20261012，右栏读下游合同 0025。第 4 号订单属于这份合同，不能另算一笔百亿订单。',['px','lot205','customer','fourth']);
+node('mo',0,10,'毛杰','Mo Kit','毛杰 · Mo Kit',
  '年报列出他在国际投资和药业投资的董事职务。另一份通函记录他在控股公司的持股。两份文件的披露时间不同，均未指明他是香港昌能的董事。',['director','shares']);
-node('hold',1,0,'南北兄弟控股','Investment · 2023','North & South Brother Investment Holdings Limited',
+node('hold',1,10,'南北兄弟控股','I · 2023','North & South Brother Investment Holdings Limited',
  '2023 年通函的英文名称以 Investment 拼写。毛杰当时持有该公司全部股权，该公司全资持有药业投资。',['shares']);
-node('pharma',2,0,'南北兄弟','药业投资','南北兄弟药业投资有限公司',
+node('pharma',2,10,'南北兄弟','药业投资','南北兄弟药业投资有限公司',
  '2023 年通函中的下属公司是药业投资。毛杰的简历把药业投资与国际投资列为两家不同的公司。',['shares','director']);
-node('int',0,1,'南北兄弟','国际投资','香港南北兄弟国际投资有限公司',
+node('int',0,9,'南北兄弟','国际投资','香港南北兄弟国际投资有限公司',
  '2014 年公告披露其股东和关联交易，2017 年报记录毛杰任董事。2025 年东阳光又向它购买东莞必胜电子 26.03% 股权。',['brother','director','related','sale'],['int']);
-node('bvi',1,1,'BVI 股东名','Tnvestment · 2014','NORTH & SOUTH BROTHER TNVESTMENT HOLDINGS LIMITED',
+node('bvi',1,9,'BVI 股东名','T · 2014','NORTH & SOUTH BROTHER TNVESTMENT HOLDINGS LIMITED',
  '本节点汇集两份 2014 年公告里的同一拼写。两份文件还列出了同一间湾仔办公室。缺少 BVI 注册号，尚不能完成法人身份核对。',['holder','brother','who']);
-node('chang',2,1,'香港昌能','国际投资','香港昌能国际投资有限公司',
+node('chang',2,9,'香港昌能','国际投资','香港昌能国际投资有限公司',
  '2012 年公告列郭梅高 98%、吕正强 2%。2014 年同一公司编号的公告改列 BVI 股东，未给持股比例。2026 年目录出现撤销注册申请，不能按已注销处理。',['holder','who','old'],['chang']);
-node('wah',0,2,'恒华智能','香港 · 2025','恒华智能科技（香港）有限公司',
- '2025 年 4 月 2 日成立。2026 年 1 月 13 日的 ND2B 与 NR1 编号为 22001952557、22001952558。变更详情及地址的目录没有披露股东或董事姓名。',['wh'],['wah']);
-node('room',1,2,'半岛中心','1014 室','香港九龙尖沙咀东么地道 67 号',
+node('wah',0,8,'恒华智能','香港 · 2025','恒华智能科技（香港）有限公司',
+ '2025 年 4 月 2 日成立。2026 年 1 月 13 日的 ND2B 与 NR1 编号为 22001952557、558。变更详情及地址的目录没有披露股东或董事姓名。',['wh'],['wah']);
+node('room',1,8,'半岛中心','1014 室','香港九龙尖沙咀东么地道 67 号',
  '六家企业的目录都列半岛中心 10 楼 1014 室。它是查册地址，也可能由秘书服务机构代办。2014 年公告中的湾仔越秀大厦是另一个地址。',[],Object.keys(directories));
-node('eng',2,2,'香港创新工程','香港 · 2025','香港创新工程有限公司',
+node('eng',2,8,'香港创新工程','香港 · 2025','香港创新工程有限公司',
  '2025 年 6 月 9 日成立。2026 年 7 月 2 日的 ND2B 编号 24002169768，紧邻数界投资及蓝矩阵创投的文件。编号顺序不能证明同一董事。',['inn'],['eng']);
-node('blue',0,3,'蓝矩阵创投','香港 · 2026','蓝矩阵创投有限公司',
+node('blue',0,7,'蓝矩阵创投','香港 · 2026','蓝矩阵创投有限公司',
  '2026 年 6 月 18 日成立。湖北鲲和的股东信息页列该公司持股 100%。香港的成立名录只确认名称、编号和日期。',['kun','blue'],['blue']);
-node('cloud',2,3,'香港云算科技','香港 · 2026','香港云算科技有限公司',
+node('cloud',2,7,'香港云算科技','香港 · 2026','香港云算科技有限公司',
  '2026 年 9 月 25 日成立，比湖北浦象成立日晚两天。浦象后期页面列它为全资股东，不能据此倒推成立时的股东。',['pu','cloud'],['cloud']);
-node('kun',0,4,'湖北鲲和','宜都 · 2026','湖北鲲和信息科技有限公司',
+node('kun',0,6,'湖北鲲和','宜都 · 2026','湖北鲲和信息科技有限公司',
  '2026 年 7 月 15 日成立。公开企业页列蓝矩阵创投持股 100%。名称首字母与 KH 相合，尚未取得实名采购合同。',['kun','kh']);
-node('buyer',1,4,'东莞云智算','设备采购方','东莞东阳光云智算科技有限公司',
- '设备采购号有 YS、KH、PX。最早的 YS 登记在 5 月 22 日，早于鲲和与浦象成立。图中的两条虚线仅为设备供应商假设，实际进口人仍未知。',['ys','kh','px']);
-node('pu',2,4,'湖北浦象','宜都 · 2026','湖北浦象科技发展有限公司',
+node('pu',2,6,'湖北浦象','宜都 · 2026','湖北浦象科技发展有限公司',
  '2026 年 9 月 23 日成立。后期企业页列香港云算科技持股 100%。PX 缩写和遮挡拟合只能提供线索，无法确认卖方。',['pu','px']);
 const edges=[];
 function edge(a,b,label,type,title,note,refs,where=[]){
   edges.push({id:a+'-'+b,a,b,label,type,title,note,refs,where});
 }
+edge('inventor','rep','同名','guess','两处“曹默渐”是同一人吗？',
+ '名字相同可以直接核对，但缺少能把两份记录连到同一人的任职履历。即便同一人得到确认，也还需要独立的交易证据。',['patent','rep','owner']);
+edge('rep','sh','任职','role','上海云智算的法定代表人',
+ '第 52 页末尾先确认上海公司全名，第 53 页首行列出曹默渐。法定代表人身份不能推出个人持股。',['owner','rep']);
+edge('inventor','mihoyo','专利署名','patent','谁申请，谁发明？',
+ 'CN114780206A 首页的（71）申请人是上海米哈游天命科技有限公司，（72）发明人为曹默渐。第二份申请也有同名署名。两栏都没有说明当前劳动关系。',['patent','game']);
+edge('mihoyo','a','候选','guess','米哈游天命是 A 吗？',
+ '从 D112 的 A 公司回查同一框架的订单 1。D033 债务人栏换行位置与候选名称相容，遮挡下的文字仍不可辨。专利署名不能补上这个缺口。',['anchor','first','debtor','a']);
+edge('mihoyo','b','候选','guess','米哈游天命是 B 吗？',
+ '要成立，需要同时确认 0025 对应公告 B，以及登记中的客户就是米哈游天命。D205 横排和 D207 分行的遮挡可供比较，两项都还没得到实名合同验证。',['customer','pledge','b']);
+for(const [id,date] of [['a','05.06'],['b','06.02'],['c','07.11']]){
+ const n=nodes[id];
+ edge(id,'buyer',date,'order',n.label+'与东莞云智算',n.note,n.refs);
+}
+edge('a','f5','同列 A','match','D112 写出 A 公司与 0005',
+ '芯鑫变更登记把 A 公司、框架合同 0005 和采购订单 2 写在同一段。该对应有直接文字支持，仍依赖登记与公告的 A 代称一致，公告没有给出合同号。',['anchor','a']);
+edge('b','f25','待核','guess','0025 能对应上 B 吗？',
+ '合同编号含 20260601，紧邻 6 月 2 日公告。D030 有液冷和订单 1，D205 又列出相同编号。日期接近不足以排除其他业务，尚缺同时写明 B 与 0025 的文件。',['b','liquid','customer']);
+edge('buyer','f5','应收','trade','东莞云智算与 0005',
+ 'D003 列明东莞云智算将 0005 订单 1 项下应收账款用于质押。D107 再次引用该订单，列出另一组融资合同号。',['first','bridge']);
+edge('buyer','f25','下游','trade','东莞云智算与 0025',
+ 'D205 下游栏写出东莞云智算和 HT-20260601-0025。D206 续页继续列出订单 4。客户名称仍被遮挡。',['lot205','customer','fourth']);
+edge('f5','kh','287、298','trade','0005 与 KH 共用哪些融资编号？',
+ '先看 D107 的 287、298 和下方的 0005 订单 1。再逐一核对 D142 和 D143 左上角的编号，两张清单都在采购合同栏写出 KH。',['bridge','lot142','lot143']);
+edge('f5','ys','133 号','trade','0005 与 YS · 兴业 133 号',
+ 'D003 把 CIBFL-2026-133-ZZ 与 0005 订单 1 写在一起。D031 表头沿用 133 号，采购栏为 YZS-YS-20260518，覆盖首批 128 个编号。',['first','lot031']);
+edge('f25','ys','0747 号','trade','0025 与 YS · 苏银 0747 号',
+ '同一组融资的两张表分别列出 YS 设备和 0025 应收。D046 还列有 0024，无法据此把清单内每一台服务器都分给 0025。',['syLease','syPledge','liquid']);
+edge('f25','px','订单 4','trade','0025 与 PX · 同一张租赁清单',
+ '核对 D205 相邻两栏，一栏给出 YZS-PX-20261012，一栏给出 HT-20260601-0025。续页 D206 可查采购订单 4。这里确认的是采购号，未确认供应商名称。',['lot205','px','customer','fourth']);
+edge('buyer','sh','全资','stake','东莞云智算全资持有上海云智算',
+ '股东会材料第 52 页表尾给出了上海子公司的完整名称和 100% 的持股比例。上海公司的法定代表人信息接在下一页。',['owner','rep']);
 edge('mo','hold','100%','stake','毛杰持有控股公司 100% 股权','以 2023 年通函披露时点为准。注 7 同时说明了控股公司与药业投资的关系。',['shares']);
 edge('hold','pharma','100%','stake','控股公司全资持有药业投资','通函披露的是药业投资的上层股东，未在这一段提及香港昌能。',['shares']);
 edge('mo','int','董事','role','毛杰曾任国际投资董事','2017 年报记载，他自 1998 年 9 月起担任该职务。这是董事履历，不能据此判断其个人在国际投资的持股比例。',['director']);
@@ -91,8 +169,8 @@ for(const [id,doc] of Object.entries({int:'brother',chang:'who',wah:'wh',eng:'in
 }
 edge('blue','kun','100%','stake','蓝矩阵创投 → 湖北鲲和','水滴点评的鲲和股东页列蓝矩阵创投持股 100%。该比例来自第三方企业信息页，未另取得工商内档。',['kun','blue']);
 edge('cloud','pu','100%','stake','香港云算科技 → 湖北浦象','第三方股东页列 100%。香港公司晚于浦象成立，比例仅按后期页面展示，设立时股东待查。',['pu','cloud']);
-edge('kun','buyer','KH ?','guess','KH 可能是湖北鲲和吗？','D143 的采购号有 KH，日期与公司成立时间相容，供应商栏被遮挡。公司全称、发票和验收序列号仍缺直接对应。',['kh','kun']);
-edge('pu','buyer','PX ?','guess','PX 可能是湖北浦象吗？','D205 出现 YZS-PX-20261012，供应商一栏的字形拟合支持浦象这一候选。原件没有露出完整名称，尚不能确认交易。',['px','pu']);
+edge('kun','kh','候选','guess','KH 可能是湖北鲲和吗？','D143 的采购号有 KH，日期与公司成立时间相容，供应商栏被遮挡。公司全称、发票和验收序列号仍缺直接对应。',['kh','kun']);
+edge('pu','px','候选','guess','PX 可能是湖北浦象吗？','D205 出现 YZS-PX-20261012，供应商一栏的字形拟合支持浦象这一候选。原件没有露出完整名称，尚不能确认交易。',['px','pu']);
 const mk=(tag,cls,txt)=>{
  const el=document.createElement(tag);el.className=cls||'';
  if(txt)el.textContent=txt;
@@ -111,17 +189,19 @@ function link(text,url,cls){
  const a=mk('a',cls,text);a.href=url;return a;
 }
 const allItems=[...Object.values(nodes),...edges];
+// Extend the highlight to the relevant financing records without changing line styles.
+const traces={a:['a-f5','f5-ys','f5-kh'],b:['b-f25','f25-ys','f25-px']};
 const join=(e,id)=>e.a===id||e.b===id;
-let selected=nodes.mo;
-const shortName=n=>['int','pharma'].includes(n.id)?n.label+n.sub:n.label;
+let selected=nodes.buyer;
+const shortName=n=>['int','pharma','inventor','rep'].includes(n.id)?n.label+' · '+n.sub:n.label;
 function evidence(item) {
- const label=item.type==='guess'?'推测 · 待核实':item.type==='address'?'目录记录 · 同址':item.type==='role'?'年报 · 任职':item.type==='stake'?'持股记录':'节点资料';
+ const label=({guess:'推测 · 待核实',address:'目录记录 · 同址',role:'公开文件 · 任职',stake:'持股记录',patent:'专利申请 · 署名',order:'上市公司公告',trade:'登记文件 · 采购与应收',match:'登记原文 · 同列代称'})[item.type]||'节点资料';
  details.replaceChildren(mk('div','r-tag',label),mk('h3','',item.title),mk('p','',item.note));
  const choices=mk('div','r-choices');
  const related=item.a?[nodes[item.a],nodes[item.b]]:edges.filter(e=>join(e,item.id)&&!(noGuesses.checked&&e.type==='guess'));
  for(const opt of related){
   const next=button('r-related',opt.title,()=>select(opt));
-  next.textContent=opt.a?opt.label+' · '+shortName(nodes[opt.a===item.id?opt.b:opt.a]):shortName(opt);
+  next.textContent=opt.a?(opt.type==='order'?opt.label+' 公告':opt.label)+' · '+shortName(nodes[opt.a===item.id?opt.b:opt.a]):shortName(opt);
   choices.append(next);
  }
  details.append(choices);
@@ -151,12 +231,14 @@ function evidence(item) {
  details.scrollTop=0;
 }
 function update(){
+ const order=selected.type==='order'?selected.a:selected.id;
+ const trace=(noGuesses.checked&&order==='b')?[]:(traces[order]||[]);
  const ids=selected.a?[selected.a,selected.b]:[selected.id];
  for(const e of edges){
   const off=noGuesses.checked&&e.type==='guess';
   e.button.hidden=off;
   e.line.style.display=off?'none':'';
-  const active=!off&&(selected===e||(!selected.a&&join(e,selected.id)));
+  const active=!off&&(selected===e||(!selected.a&&join(e,selected.id))||trace.includes(e.id));
   e.line.classList.toggle('linked',active);
   e.button.classList.toggle('linked',active);
   if(active)ids.push(e.a,e.b);
@@ -165,14 +247,15 @@ function update(){
   it.button.setAttribute('aria-pressed',String(it===selected));
   if(!it.a)it.button.classList.toggle('linked',ids.includes(it.id));
  }
+ nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
  evidence(selected);
 }
 function select(item){
  selected=item;update();
  if(small.matches&&!sheet.open)sheet.showModal();
  else if(!small.matches){
-  const rect=panel.getBoundingClientRect();
-  if(rect.top < -15||rect.top>innerHeight-215)panel.scrollIntoView({block:'nearest'});
+  const rect=item.button.getBoundingClientRect();
+  if(rect.top<12||rect.bottom>innerHeight-12)item.button.scrollIntoView({block:'center'});
  }
 }
 for(const n of Object.values(nodes)){
@@ -187,6 +270,7 @@ for(const e of edges){
  btn.textContent=e.label;map.append(btn);
  const g=svgEl('g',{class:e.type}),hit=svgEl('path',{class:'r-hit'}),line=svgEl('path',{class:'r-line'});
  if(e.type==='stake')line.setAttribute('marker-end','url(#r-arrow)');
+ if(e.id==='buyer-sh')g.append(svgEl('path',{class:'r-halo'}));
  g.append(hit,line);svg.append(g);
  g.onclick=()=>select(e);
  g.onmouseenter=()=>btn.classList.add('hover');
@@ -200,29 +284,31 @@ function arrange(){
  const w=map.clientWidth,h=map.clientHeight;
  if(!w)return;
  const bw=nodes.mo.button.offsetWidth,bh=nodes.mo.button.offsetHeight;
- const left=bw/2+(w<480?5:18),top=bh/2+22;
+ const left=bw/2+(w<480?6:20),right=w-bw/2-(w<480?26:39),top=bh/2+20;
  for(const n of Object.values(nodes)){
-  n.cx=[left,w/2,w-left][n.x];n.cy=top+(h-2*top)*n.y/4;
+  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/10;
   place(n.button,n.cx,n.cy);
-  if(n.id==='hold'||n.id==='bvi'){
-   const sub=n.button.querySelector('span');
-   const text=bw<148?n.sub.slice(0,1)+n.sub.slice(-7):n.sub;
-   if(sub.textContent!==text)sub.textContent=text;
-  }
  }
  for(const e of edges){
   const a=nodes[e.a],b=nodes[e.b],dx=Math.sign(b.cx-a.cx),dy=Math.sign(b.cy-a.cy);
   const tip=e.type==='stake'?4:0;
   let x=(a.cx+b.cx)/2,y=(a.cy+b.cy)/2,d;
-  if(dy===0){
+  if(e.id==='buyer-sh'){
+   // Bridge over the B hypothesis without joining the two paths.
+   const rail=w-(w<480?11:16),cross=right+bw*.24;
+   d='M '+(a.cx+bw/2)+' '+a.cy+(noGuesses.checked?'':' H '+(cross-7)+' q 7 -13 14 0')+' H '+(rail-7)+' q 7 0 7 -7 V '+(b.cy+7)+' q 0 -7 -7 -7 H '+(b.cx+bw/2+tip);
+   x=rail;y=b.cy+(a.cy-b.cy)*.34;
+  }else if(dy===0){
    d='M '+(a.cx+dx*bw/2)+' '+y+' H '+(b.cx-dx*(bw/2+tip));
    y-=17;
   }else if(dx===0){
+   if(e.id==='b-f25')y+=(b.cy-a.cy)*.23;
+   if(e.id==='a-f5'||e.id==='b-f25')x+=e.id==='a-f5'?-bw*.24:bw*.24;
    d='M '+x+' '+(a.cy+dy*bh/2)+' V '+(b.cy-dy*(bh/2+tip));
   }else{
-   const end=b.cx-dx*bw*.27;
-   x=(a.cx+end)/2;
-   d='M '+a.cx+' '+(a.cy+dy*bh/2)+' V '+(y-8*dy)+' q 0 '+(8*dy)+' '+(8*dx)+' '+(8*dy)+' H '+(end-8*dx)+' q '+(8*dx)+' 0 '+(8*dx)+' '+(8*dy)+' V '+(b.cy-dy*bh/2);
+   const start=a.cx+dx*bw*.27,end=b.cx-dx*bw*.27;
+   x=(start+end)/2;
+   d='M '+start+' '+(a.cy+dy*bh/2)+' V '+(y-8*dy)+' q 0 '+(8*dy)+' '+(8*dx)+' '+(8*dy)+' H '+(end-8*dx)+' q '+(8*dx)+' 0 '+(8*dx)+' '+(8*dy)+' V '+(b.cy-dy*bh/2);
   }
   place(e.button,x,y);
   for(const path of e.line.children)path.setAttribute('d',d);
@@ -236,12 +322,12 @@ function mount(){
 small.addEventListener('change',mount);
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 noGuesses.onchange=()=>{
- if(noGuesses.checked&&selected.type==='guess')selected=nodes.mo;
- update();
+ if(noGuesses.checked&&selected.type==='guess')selected=nodes.buyer;
+ arrange();update();
 };
 root.querySelector('#r-pick').onchange=e=>{
  const item=nodes[e.target.value];
- if(item)select(item);
+ if(item){item.button.scrollIntoView({block:'center'});select(item);}
  e.target.value='';
 };
 for(const n of Object.values(nodes))root.querySelector('#r-pick').add(new Option(n.title,n.id));
