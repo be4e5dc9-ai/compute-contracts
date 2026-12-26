@@ -25,6 +25,7 @@ function grid(dest,rows,idx=0){
   box.append(row);
  });
 }
+if($('#matrix')){
 const tabs=all('#tabs button');
 tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));$('#choice').textContent=b.textContent;grid('#matrix',cells[0],i)});
 grid('#matrix',cells[0]);grid('#px',cells[1].slice(0,3));grid('#short',cells[1].slice(3));
@@ -41,7 +42,7 @@ function findDocs(){
  if(q&&data.length===1)box.firstChild.open=true;
 }
 $('#lookup').oninput=findDocs;findDocs();
-all('.ref').forEach(a=>a.onclick=()=>{$('#lookup').value=a.textContent;findDocs();$('#lookup').focus({preventScroll:true})});
+
 const dlg=$('#viewer');
 all('.zoom').forEach(a=>a.onclick=e=>{
  if(e.ctrlKey||e.metaKey||!dlg.showModal)return;
@@ -50,10 +51,62 @@ all('.zoom').forEach(a=>a.onclick=e=>{
  dlg.showModal();dlg.scrollTop=dlg.scrollLeft=0;
 });
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-const sections=all('section'),links=all('nav a');
+const lots=all('#lots details'), fund=$('#fund'), serial=$('#serial');
+function filterLots(){
+ const q=serial.value.trim().toUpperCase().replace(/^YZS/,'');
+ const num=/^[0-9]{1,5}$/.test(q)?Number(q):NaN;
+ let count=0,total=0;
+ for (const el of lots){
+  const row=el.dataset;
+  const matched=(!fund.value||fund.value===row.group)&&(!q||(num>=+row.start&&num<=+row.end)||(row.extra&&num===+row.extra));
+  el.hidden=!matched; el.open=Boolean(q&&matched);
+  if(matched){count++;total+=+row.count}
+ }
+ $('#lots').scrollTop=0;
+ $('#hits').textContent=count?count+' 批，整批共 '+total.toLocaleString('en-US')+' 个编号':'未找到这一编号，请检查融资机构或重置。';
+}
+serial.oninput=filterLots;fund.onchange=filterLots;
+$('#reset').onclick=()=>{serial.value=fund.value='';filterLots();serial.focus()};
+const hashDoc=()=>{if(/^#D[0-9]{3}$/.test(location.hash)){
+ $('#lookup').value=location.hash.slice(1);findDocs();$('#lookup').scrollIntoView({block:'center'})
+}};
+addEventListener('hashchange',hashDoc);addEventListener('load',hashDoc);
+all('.ref').forEach(a=>a.addEventListener('click',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&a.hash===location.hash){e.preventDefault();hashDoc()}
+}));
+}
+all('.filter input').forEach(field=>{
+ const entries=all('#'+field.getAttribute('aria-controls')+' tbody tr');
+ function applyFilter(){
+  let shown=0;
+  entries.forEach(tr=>{
+   tr.hidden=!tr.textContent.toLowerCase().includes(field.value.trim().toLowerCase());
+   if(!tr.hidden)shown++;
+  });
+  field.parentElement.nextElementSibling.textContent='显示 '+shown+' / '+entries.length+' 家';
+ }
+ field.oninput=applyFilter;applyFilter();
+});
+const sections=all('article > section'),links=all('nav a');
+const openToc=element('button','目录','toc-toggle'),toc=element('dialog','','toc-dialog');
+openToc.type='button';openToc.setAttribute('aria-haspopup','dialog');
+toc.setAttribute('aria-label','章节导航');
+const closeToc=element('button','关闭 ×');
+toc.append(closeToc, $('nav').cloneNode(true));
+const backTop=element('a','回到顶部 ↑');backTop.href='#top';toc.append(backTop);
+document.body.append(openToc,toc);
+openToc.onclick=()=>{
+ toc.querySelectorAll('nav a').forEach((link,i)=>link.classList.toggle('active',links[i].classList.contains('active')));
+ toc.showModal();
+};
+toc.onclick=e=>{if(e.target===toc||e.target.closest('a,button'))toc.close()};
 function track(){
+ openToc.hidden=$('article').getBoundingClientRect().top>0;
  $('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
  const n=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.32).length;
- links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,n-1)));
+ links.forEach((a,i)=>{
+  const current=i===Math.max(0,n-1);a.classList.toggle('active',current);
+  if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ });
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();

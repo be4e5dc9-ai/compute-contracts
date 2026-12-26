@@ -2,11 +2,13 @@
 
 > **本博客仍在持续完善中，请勿将当前内容视为最终结论。**
 
-[更新专题](ys.html) · [阅读调查博客](https://be4e5dc9-ai.github.io/compute-contracts/) · [提交勘误](https://github.com/be4e5dc9-ai/compute-contracts/issues)
+[更新专题](https://be4e5dc9-ai.github.io/compute-contracts/ys.html) · [阅读调查博客](https://be4e5dc9-ai.github.io/compute-contracts/) · [提交勘误](https://github.com/be4e5dc9-ai/compute-contracts/issues)
 
-本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
+本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北鲲和与湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
 
 ## 阅读与重算
+
+正文的[设备查询](https://be4e5dc9-ai.github.io/compute-contracts/#fleet)可按资产号或融资机构核对 21 批设备，点击 D 编号可查附件在 141 份原件中的位置。专题提供境内企业与香港同址档案的筛选功能。
 
 网站采用纯静态 HTML、CSS 和 JavaScript。下载后打开 index.html 即可离线阅读，外部来源需联网。GitHub Pages 从 main 分支根目录发布。
 
@@ -18,6 +20,9 @@ python method/check.py
 
 | 文件 | 核查内容 |
 | --- | --- |
+| [ys.csv](data/ys.csv) | 兴业 YS 登记复算与附件指纹 |
+| [hk.csv](data/hk.csv) | 19 家香港同址样本的档案索引 |
+| [screen.csv](data/screen.csv) 与 [scope.csv](data/scope.csv) | 境内筛查样本与经营范围逐项对照 |
 | [manifest.csv](data/manifest.csv) | 三包文件名、登记号、SHA-256 和相同内容首次出现位置。编号列带 ID 前缀，避免电子表格丢失末位 |
 | [ledger.csv](data/ledger.csv) | 63 份登记的选取字段，金额为人民币元，同一应收款可能反复出现。合同号列仅提取正文中符合规则的部分 HT、YZS 号，空白不表示没有合同 |
 | [servers.csv](data/servers.csv) | 21 批资产的手工归组。YZS11001 单独计入。均值仅用于比较，部分订单关系来自关联质押 |
