@@ -6,7 +6,11 @@
 
 本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北鲲和与湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
 
-## 本次增补
+## 原图阅读
+
+[同名线索](https://be4e5dc9-ai.github.io/compute-contracts/#people)并排展示股东会材料与专利首页，另有读者拼图的两处局部和 2021 至 2024 年四件申请的原文。[设备查询](https://be4e5dc9-ai.github.io/compute-contracts/#fleet)可展开 21 批清单对照登记金额。[原件检索](https://be4e5dc9-ai.github.io/compute-contracts/#sources)按 D 编号查看 141 份登记和附件的选段。内容相同的文件共用图像，部分续页只保留页眉。图片保留原件遮挡，点击可切换适应窗口或原始大小。文件指纹指向原件，不对应网页节选。
+
+## 股权与卡型
 
 - [毛杰与香港昌能](https://be4e5dc9-ai.github.io/compute-contracts/ys.html#history) 对照两份 2014 年公告、两份港交所文件与东阳光 2025 年报。历史董事职务有据可查。BVI 名称拼写存在差异，当前持股、YS 合同主体和进口人仍待核对。
 - [八卡 B300 的依据](https://be4e5dc9-ai.github.io/compute-contracts/#b300) 分别检查 0005 组网及价格线索、0025 两笔应收金额。每月 17 万元是附条件的摊算值，无法单独确定卡型。
@@ -31,6 +35,7 @@ python method/check.py
 | [ys.csv](data/ys.csv) | 兴业 YS 登记复算与附件指纹 |
 | [hk.csv](data/hk.csv) | 19 家香港同址样本的档案索引 |
 | [screen.csv](data/screen.csv) 与 [scope.csv](data/scope.csv) | 境内筛查样本与经营范围逐项对照 |
+| [previews.js](data/previews.js) | 登记和附件编号与站内原图节选的对应关系 |
 | [manifest.csv](data/manifest.csv) | 三包文件名、登记号、SHA-256 和相同内容首次出现位置。编号列带 ID 前缀，避免电子表格丢失末位 |
 | [ledger.csv](data/ledger.csv) | 63 份登记的选取字段，金额为人民币元，同一应收款可能反复出现。合同号列仅提取正文中符合规则的部分 HT、YZS 号，空白不表示没有合同 |
 | [servers.csv](data/servers.csv) | 21 批资产的手工归组。YZS11001 单独计入。均值仅用于比较，部分订单关系来自关联质押 |

@@ -8,6 +8,13 @@ def read(name):
   return list(csv.reader(stream))[1:]
 m,l,s,n,perms=map(read,['manifest','ledger','servers','network','permutations'])
 assert [len(x) for x in [m,l,s,n,perms]]==[141,63,21,54,120]
+previews=json.loads((d/'previews.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
+assert set(previews)=={r[0] for r in m}
+for ident,_,_,_,_,first,*rest in m:
+ images=previews[ident]
+ assert images and images[0]==previews[first][0]
+ assert all(f.startswith('assets/') and (d.parent/f).is_file() for f in images)
+print('Image excerpts checked for',len(previews),'documents')
 assert len(set(row[4] for row in m))==123
 assert all(min(perms,key=lambda r:float(r[i]))[0]=='米哈游天命' for i in (1,2,3))
 assert len([row for row in l if 'HT-20260430-0005' in row[6]])==20

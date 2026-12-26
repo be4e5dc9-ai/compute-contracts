@@ -33,10 +33,35 @@ function findDocs(){
  const q=$('#lookup').value.trim().toLowerCase();
  const data=registry.filter(row=>row.slice(0,3).join(' ').toLowerCase().includes(q)||row[4].startsWith(q));
  const box=$('#matches');box.replaceChildren();box.scrollTop=0;
- $('#count').textContent=data.length?'共 '+data.length+' 份，展开查看编号和 SHA-256':'没有匹配的文件，试试 D112 或租赁物清单。';
+ $('#count').textContent=data.length?'共 '+data.length+' 份，展开查看原图、编号和 SHA-256':'没有匹配的文件，试试 D112 或租赁物清单。';
  data.forEach(([id,reg,file,first,hash])=>{
   const d=element('details');
-  d.append(element('summary',id+'　'+file),element('p',reg+'　/　包 '+id[1]+(first===id?'':'　/　内容与 '+first+' 相同')),element('code',hash));
+  d.append(element('summary',id+'　'+file),element('p',reg+'　/　包 '+id[1]+(first===id?'':'　/　内容与 '+first+' 相同')));
+  // Do not fetch all the scans when the reader only wants one registration.
+  d.addEventListener('toggle',()=>{
+   if(!d.open||d.querySelector('figure'))return;
+   const paths=previews[id];
+   paths.forEach((src,i)=>{
+    const fig=element('figure','','proof'),a=element('a','','zoom');
+    const key=src.split('/').pop().split('.')[0];
+    const labels={
+     anchor:'A 公司与 0005 订单 2',first:'0005 订单 1',bridge:'组网与服务器的融资合同',
+     liquid:'0025 液冷订单 1',entrust:'委托购买协议编号',purchase:'0701 采购合同号',
+     debtor:'应收账款债务人栏',network:'首批组网清单',switch:'交换机及配件',
+     order:'订单 4 与补充协议',order4:'订单 4 与 32 台设备',customer:'下游客户采购合同',
+     agreement:'框架补充协议',pledge:'基础合同与债务人',fleet64:'64 台及采购编号',
+     split:'第 17 行改列 PX',total:'末行与合计数量',sum:'末行与资产合计',price:'资产原值栏',
+     supply:'供应商与采购号',pledged:'主合同与质押金额',kh:'KH 采购号及合计金额',
+     'doc-173':'合同号页眉，省略账户栏'
+    };
+    const desc=labels[key]||(key.startsWith('value-')?'合同号与登记金额':file.replace(/\.[^.]+$/,''));
+    const caption=id+'　'+desc+(paths.length>1?' · '+(i+1)+' / '+paths.length:'');
+    const img=element('img');img.alt=caption;img.src=src;
+    a.href=src;a.setAttribute('aria-label','放大查看 '+caption);
+    a.append(img);fig.append(a,element('figcaption',caption));d.append(fig);
+   });
+   d.append(element('code',hash));
+  });
   box.append(d);
  });
  if(q&&data.length===1)box.firstChild.open=true;
@@ -67,12 +92,37 @@ all('.ref').forEach(a=>a.addEventListener('click',e=>{
  if(!e.ctrlKey&&!e.metaKey&&a.hash===location.hash){e.preventDefault();hashDoc()}
 }));
 }
-const dlg=$('#viewer');
-all('.zoom').forEach(a=>a.onclick=e=>{
- if(e.ctrlKey||e.metaKey||!dlg.showModal)return;
- e.preventDefault();const img=$('#viewer img');
- img.src=a.href;img.alt=a.querySelector('img').alt;$('#viewer p').textContent=a.nextElementSibling.textContent;
- dlg.showModal();dlg.scrollTop=dlg.scrollLeft=0;
+all('.evidence-set').forEach((deck,n)=>{
+ const cards=Array.from(deck.children);
+ const picker=element('div','','picker');
+ picker.setAttribute('role','group');picker.setAttribute('aria-label',deck.dataset.label);
+ const buttons=cards.map((card,i)=>{
+  const btn=element('button',card.dataset.pick);btn.type='button';
+  card.id='evidence-'+n+'-'+i;
+  btn.setAttribute('aria-controls',card.id);
+  btn.onclick=()=>choose(i);picker.append(btn);return btn;
+ });
+ function choose(i){
+  cards.forEach((card,j)=>{
+   card.hidden=i!==j;buttons[j].setAttribute('aria-pressed',String(i===j));
+  });
+ }
+ deck.prepend(picker);choose(0);
+});
+const dlg=$('#viewer'),pane=$('#viewer .pan'),photo=$('#viewer img'),scale=$('#scale');
+function setScale(full){
+ pane.classList.toggle('full',full);
+ scale.textContent=full?'适应窗口':'原始大小';
+ pane.scrollTop=pane.scrollLeft=0;
+}
+scale.onclick=photo.onclick=()=>setScale(!pane.classList.contains('full'));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.zoom');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dlg.showModal)return;
+ e.preventDefault();
+ photo.src=a.href;photo.alt=a.querySelector('img').alt;
+ $('#viewer p').textContent=a.nextElementSibling.textContent;
+ dlg.showModal();setScale(false);
 });
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 all('.filter input').forEach(field=>{
