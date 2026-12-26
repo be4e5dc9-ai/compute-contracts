@@ -80,8 +80,9 @@ function filterLots(){
   if(matched){count++;total+=+row.count}
  }
  $('#lots').scrollTop=0;
- $('#hits').textContent=count?count+' 批，整批共 '+total.toLocaleString('en-US')+' 个编号':'未找到这一编号，请检查融资机构或重置。';
+ $('#hits').textContent=count?(q?(count>1?'同号命中 '+count+' 批，请分别核对设备身份':'命中 1 批'):!fund.value?'30 批，2,289 行，按编号去重后 1,761 个':count+' 批，共 '+total.toLocaleString('en-US')+' 行'):'未找到这一编号，请检查融资机构或重置。';
 }
+all('[data-code]').forEach(b=>b.onclick=()=>{fund.value=''; serial.value='YZS'+b.dataset.code; filterLots();});
 serial.oninput=filterLots;fund.onchange=filterLots;
 $('#reset').onclick=()=>{serial.value=fund.value='';filterLots();serial.focus()};
 const hashDoc=()=>{if(/^#D[0-9]{3}$/.test(location.hash)){

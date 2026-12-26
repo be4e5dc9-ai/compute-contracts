@@ -219,7 +219,9 @@ const previews = {
  ],
  "D112": [
   "assets/evidence/value-112.png",
-  "assets/anchor.png"
+  "assets/anchor.png",
+  "assets/finance/D112-1.png",
+  "assets/finance/D112-2.png"
  ],
  "D113": [
   "assets/evidence/value-113.png"
@@ -270,7 +272,11 @@ const previews = {
   "assets/evidence/value-128.png"
  ],
  "D129": [
-  "assets/evidence/value-129.png"
+  "assets/evidence/value-129.png",
+  "assets/finance/D129-1.png",
+  "assets/finance/D129-2.png",
+  "assets/finance/D129-name.png",
+  "assets/finance/D129-time.png"
  ],
  "D130": [
   "assets/evidence/value-130.png",
@@ -329,7 +335,8 @@ const previews = {
   "assets/evidence/doc-145.jpg"
  ],
  "D148": [
-  "assets/evidence/lot-148.png"
+  "assets/evidence/lot-148.png",
+  "assets/finance/D148-1.png"
  ],
  "D149": [
   "assets/evidence/doc-149.png"
@@ -409,18 +416,23 @@ const previews = {
  "D174": [
   "assets/evidence/lot-174.png",
   "assets/split.png",
-  "assets/total.png"
+  "assets/total.png",
+  "assets/finance/D174-2.png",
+  "assets/finance/D174-7.png"
  ],
  "D201": [
-  "assets/evidence/value-201.png"
+  "assets/evidence/value-201.png",
+  "assets/finance/D201-1.png"
  ],
  "D202": [
-  "assets/evidence/value-202.png"
+  "assets/evidence/value-202.png",
+  "assets/finance/D202-1.png"
  ],
  "D203": [
   "assets/evidence/value-203.png",
   "assets/evidence/pledged.png",
-  "assets/order.png"
+  "assets/order.png",
+  "assets/finance/D203-1.png"
  ],
  "D204": [
   "assets/evidence/doc-204.png"
@@ -434,9 +446,225 @@ const previews = {
  ],
  "D206": [
   "assets/sum.png",
-  "assets/order4.png"
+  "assets/order4.png",
+  "assets/finance/D206-clause.png",
+  "assets/finance/D206-end.png"
  ],
  "D207": [
-  "assets/pledge.png"
+  "assets/pledge.png",
+  "assets/finance/D207-price.png"
+ ],
+ "D301": [
+  "assets/finance/D301-1.png"
+ ],
+ "D302": [
+  "assets/finance/D302-1.png",
+  "assets/finance/D302-2.png"
+ ],
+ "D303": [
+  "assets/finance/D303-1.png",
+  "assets/finance/D303-2.png"
+ ],
+ "D304": [
+  "assets/finance/D304-1.png"
+ ],
+ "D305": [
+  "assets/finance/D305-1.png"
+ ],
+ "D306": [
+  "assets/finance/D306-1.png"
+ ],
+ "D307": [
+  "assets/finance/D307-1.png",
+  "assets/finance/D307-2.png"
+ ],
+ "D308": [
+  "assets/finance/D308-1.png"
+ ],
+ "D309": [
+  "assets/finance/D309-1.png",
+  "assets/finance/D309-2.png"
+ ],
+ "D310": [
+  "assets/finance/D310-1.png"
+ ],
+ "D311": [
+  "assets/finance/D311-1.png",
+  "assets/finance/D311-2.png"
+ ],
+ "D312": [
+  "assets/finance/D312-1.png"
+ ],
+ "D313": [
+  "assets/finance/D313-1.png"
+ ],
+ "D314": [
+  "assets/finance/D314-1.png"
+ ],
+ "D315": [
+  "assets/finance/D315-1.png"
+ ],
+ "D316": [
+  "assets/finance/D316-1.png",
+  "assets/finance/D316-2.png",
+  "assets/finance/D316-name.png",
+  "assets/finance/D316-time.png"
+ ],
+ "D317": [
+  "assets/finance/D317-column.png",
+  "assets/finance/D317.png"
+ ],
+ "D318": [
+  "assets/finance/D318-column.png",
+  "assets/finance/D318.png"
+ ],
+ "D319": [
+  "assets/finance/D319.png"
+ ],
+ "D320": [
+  "assets/finance/D320.png"
+ ],
+ "D321": [
+  "assets/finance/D320.png"
+ ],
+ "D322": [
+  "assets/finance/D319.png"
+ ],
+ "D323": [
+  "assets/finance/D323-column.png"
+ ],
+ "D324": [
+  "assets/finance/D324-column.png"
+ ],
+ "D325": [
+  "assets/finance/D325-column.png"
+ ],
+ "D326": [
+  "assets/finance/D326-column.png"
+ ],
+ "D327": [
+  "assets/finance/D327-column.png"
+ ],
+ "D328": [
+  "assets/finance/D328-column.png"
+ ],
+ "D329": [
+  "assets/finance/D329-column.png"
+ ],
+ "D330": [
+  "assets/finance/D330-column.png"
+ ],
+ "D331": [
+  "assets/finance/D331-column.png"
+ ],
+ "D332": [
+  "assets/finance/D320.png"
+ ],
+ "D333": [
+  "assets/finance/D319.png"
+ ],
+ "D334": [
+  "assets/finance/D334-column.png"
+ ],
+ "D335": [
+  "assets/finance/D335-column.png"
+ ],
+ "D336": [
+  "assets/finance/D319.png"
+ ],
+ "D337": [
+  "assets/finance/D320.png"
+ ],
+ "D338": [
+  "assets/finance/D338-column.png"
+ ],
+ "D339": [
+  "assets/finance/D339-column.png"
+ ],
+ "D340": [
+  "assets/finance/D319.png"
+ ],
+ "D341": [
+  "assets/finance/D320.png"
+ ],
+ "D342": [
+  "assets/finance/D342-column.png"
+ ],
+ "D343": [
+  "assets/finance/D343.png"
+ ],
+ "D344": [
+  "assets/finance/D320.png"
+ ],
+ "D345": [
+  "assets/finance/D345-column.png",
+  "assets/finance/D345.png"
+ ],
+ "D346": [
+  "assets/finance/D320.png"
+ ],
+ "D347": [
+  "assets/finance/D343.png"
+ ],
+ "D348": [
+  "assets/finance/D348.png"
+ ],
+ "D349": [
+  "assets/finance/D349.png"
+ ],
+ "D401": [
+  "assets/finance/D401-1.png",
+  "assets/finance/D401-name.png",
+  "assets/finance/D401-time.png"
+ ],
+ "D402": [
+  "assets/finance/D402-1.png",
+  "assets/finance/D402-2.png",
+  "assets/finance/D402-name.png",
+  "assets/finance/D402-time.png"
+ ],
+ "D403": [
+  "assets/finance/D403-1.png",
+  "assets/finance/D403-2.png"
+ ],
+ "D404": [
+  "assets/finance/D404-1.png",
+  "assets/finance/D404-2.png"
+ ],
+ "D405": [
+  "assets/finance/D405-1.png",
+  "assets/finance/D405-2.png"
+ ],
+ "D406": [
+  "assets/finance/D406-column.png",
+  "assets/finance/D406.png"
+ ],
+ "D407": [
+  "assets/finance/D407-column.png",
+  "assets/finance/D407.png"
+ ],
+ "D408": [
+  "assets/finance/D408.png"
+ ],
+ "D409": [
+  "assets/finance/D409.png"
+ ],
+ "D410": [
+  "assets/finance/D410.png"
+ ],
+ "D411": [
+  "assets/finance/D411.png"
+ ],
+ "D412": [
+  "assets/finance/D411.png"
+ ],
+ "D413": [
+  "assets/finance/D410.png"
+ ],
+ "D414": [
+  "assets/finance/D411.png"
+ ],
+ "D415": [
+  "assets/finance/D410.png"
  ]
 };

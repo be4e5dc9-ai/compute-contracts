@@ -196,6 +196,67 @@ edge('blue','kun','100%','stake','蓝矩阵创投 → 湖北鲲和','水滴点�
 edge('cloud','pu','100%','stake','香港云算科技 → 湖北浦象','第三方股东页列 100%。香港公司晚于浦象成立，比例仅按后期页面展示，设立时股东待查。',['pu','cloud']);
 edge('kun','kh','候选','guess','KH 可能是湖北鲲和吗？','D143 的采购号有 KH，日期与公司成立时间相容，供应商栏被遮挡。公司全称、发票和验收序列号仍缺直接对应。',['kh','kun']);
 edge('pu','px','候选','guess','PX 可能是湖北浦象吗？','D205 出现 YZS-PX-20261012，供应商一栏的字形拟合支持浦象这一候选。原件没有露出完整名称，尚不能确认交易。',['px','pu']);
+const finance=new URLSearchParams(location.search).get('view')==='finance';
+for(const [name,caption] of Object.entries({
+ '129-1':'东莞质押与 A 公司订单 2','129-2':'质押续页','401-1':'五号承租 Y037','401-name':'承租人全称','402-1':'五号 M-08','316-1':'二号 M-07',
+ '303-1':'二号变更登记','303-2':'二号内部合同','112-1':'东莞变更登记','403-1':'五号追加质押',
+ '148-1':'浦银首行','174-2':'第 17 行改列 PX','174-7':'明细止于 20528','130-1':'浦银 64 台',
+ '318':'二号起点','345':'二号末批','406':'五号起点','407':'五号末号',
+ '206-clause':'32 台前的色块','206-end':'合计 32 台','207-price':'60 个月计费条款','202-1':'回租设备登记','203-1':'质押金额和主合同'
+})){
+ const id='D'+name.split('-')[0];
+ documents[name]=cite('finance/D'+name,id+' · '+caption,'index.html#'+id);
+}
+for(const p of [6,7])documents['q'+p]=cite('finance/D0-'+p,'担保公告 · 第 '+p+' 页',cn+'2026-10-23/1225617274.PDF#page='+p);
+nodes.f5.note+=' 订单 2 的回款则用于芯鑫融资，二号和五号也参与质押。';
+nodes.f5.refs.push('129-1','316-1','402-1');
+nodes.f25.note+=' 清单的 32 台可数，整单 64 台来自色块拟合。订单 2、3 的设备数未知。';
+nodes.f25.refs.push('206-clause','206-end');
+nodes.estimate.note+=' 订单 4 若为 64 台，等量外推的依据就更弱。';
+nodes.estimate.refs.push('206-clause','term');
+const pxLine=edges.find(e=>e.id==='f25-px');
+pxLine.note+=' 浦银另有相同 PX 号，不能据此并入基石的 32 台。';
+pxLine.refs.push('174-2','206-end');
+if(finance){
+ root.classList.add('finance');
+ root.querySelector('#r-title').textContent='两份合同，三条融资线';
+ root.querySelector('.r-intro').textContent='从左看 A 公司订单 2 的回款如何担保芯鑫租赁，中间对照浦银和芯鑫的重号，右侧看 0025 订单 4 的 32 台与 64 台。点选节点或连线可看原件。';
+ const tabs=root.querySelectorAll('.f-nav a');
+ tabs[0].removeAttribute('aria-current');tabs[1].setAttribute('aria-current','page');
+ root.querySelector('.r-inspect').innerHTML='<span>追踪线索</span><button data-trace="xin">Y037 三份质押</button><button data-trace="same">528 个重号</button><button data-trace="js32">32 台原件</button><button data-trace="n64">64 台推测</button>';
+ root.querySelector('.r-key').innerHTML='<span><i></i>文件记录或编号对照</span><span><i class="r-dash"></i>推测</span>';
+ root.querySelector('.r-foot span').innerHTML='实线只表示标注的关系。同号无法确认同一台实物，质押也无法确认最终客户。<a href="index.html#overlap">回到编号对照 ↗</a>';
+ const positions={a:[0,0],buyer:[1,0],b:[2,0],f5:[0,1],f25:[2,1]};
+ for(const [id,n] of Object.entries(nodes)){
+  if(positions[id])[n.x,n.y]=positions[id];else delete nodes[id];
+ }
+ const keep=edges.filter(e=>nodes[e.a]&&nodes[e.b]);
+ edges.splice(0,edges.length,...keep);
+ nodes.buyer.sub='东莞';nodes.buyer.note='左侧为芯鑫融资涉及的下游回款，中间为浦银的设备登记，右侧为基石回租。三条线不能按台数直接合并。';
+ nodes.buyer.refs=['129-1','q6','q7','lot205'];
+ node('ord2',0,2,'采购订单 2','A · 应收款','0005 订单 2 的回款担保了什么？','D129 的主合同栏写 Y037，下方明列 A 公司、0005 和采购订单 2。质押登记没有列出客户实际验收的设备。',['129-1','129-2','anchor']);
+ node('py',1,2,'浦银金租','6 批 · 528 行','浦银的最后一批如何计数？','从 YZS20001 到 20528。D130 正文与 D174 明细均支持末批 64 台，页脚却写 88，按明细计。',['148-1','130-1','174-7','q6']);
+ node('o4',2,2,'采购订单 4','60 个月','0025 补充协议（伍）附件 4','D205 写明 0025，续页 D206 出现订单 4。服务费质押登记列 12.672 亿元。',['lot205','206-clause','203-1','term']);
+ node('xin',0,3,'芯鑫租赁','9 批 · 576 行','同一笔 Y037 的三份质押','D401 是五号租赁。D402、D316、D129 对应五号、二号、东莞，三笔质押的主合同金额均为 510,041,958.76 元。',['401-name','401-1','402-1','316-1','129-1']);
+ node('same',1,3,'528 个同号','非实物认定','512 ＋ 16 ＝ 528','二号全部 512 行、五号最初 16 行的编号在浦银也出现。两组没有可核对的完整出厂序列号，不能据此认定同机或重复融资。',['148-1','318','174-2','345','406','174-7']);
+ node('js32',2,3,'基石回租','32 台 · PX','清单实际列出 32 台','从 YZS30001 到 YZS30032。浦银也出现相同 PX 采购号，但设备编号不同，不计入这张表。',['lot205','206-end','202-1','174-2']);
+ node('two',0,4,'智算二号','512 行','东莞东阳光云智算二号数据服务有限公司','Y026 至 Y029、Y031 至 Y035 共八份租赁登记。YZS20001 至 20512，租赁财产价值合计 44.032 亿元。',['318','345','303-1','303-2','316-1','q7']);
+ node('five',1,4,'智算五号','64 行','东莞东阳光云智算五号数据服务有限公司','五号租赁 Y037，资产号 YZS20513 至 20576。这里有 64 行，但这组编号与 0025 订单 4 的推测无直接关系。',['401-name','401-1','406','407','402-1']);
+ node('n64',2,4,'整单 64 台？','33 万/月？','64 台与月租 33 万元的假设','D206 九格拟合中 64 排首位。假设质押额等于全单服务费，12.672 亿元除以 60 个月和 64 台，得每台每月 33 万元。D207 的月价拟合受字体影响。',['206-clause','term','203-1','207-price']);
+ function fact(a,b,label,title,note,refs){edge(a,b,label,'trade',title,note,refs);}
+ fact('buyer','py','担保','东莞与浦银的两笔担保','临 2026-110 第 6 页把东莞的浦银担保与二号的芯鑫担保列在不同记录中。',['q6','q7','130-1']);
+ fact('f5','ord2','明列','同段出现合同与订单号','D112 和 D129 先后列明 A 公司、0005 和采购订单 2。',['anchor','129-1']);
+ fact('ord2','xin','质押','A 公司订单 2 的回款用于芯鑫融资','对照 D129 与 D401 的 Y037 主合同号，再对照 D112 和 D303 的四个早期主合同号。',['129-1','401-1','112-1','303-1']);
+ fact('xin','two','承租','二号租赁与内部应收款','按编号查二号首尾清单，按 Y037 查 M-07。二号另为五号的租赁提供质押。',['q6','q7','318','345','316-1']);
+ fact('xin','five','承租','五号承租 Y037','对照 D401 的承租人、租赁财产价值和 D402 的 M-08。',['401-name','401-1','402-1']);
+ fact('two','five','共押','分别出质，同指 Y037','两家公司对东莞有不同的内部服务合同，分别以 M-07 和 M-08 提供质押。这里不表示互相持股。',['316-1','402-1','129-1']);
+ fact('py','same','全段','浦银的 528 行都能找到同号','浦银六批覆盖 YZS20001 至 20528。D174 的 PX 采购号只适用于该清单所列的相应行。',['148-1','174-2','174-7','318','406']);
+ fact('xin','same','同号','芯鑫有 48 个编号未在浦银出现','二号止于 20512，五号接至 20576。浦银止于 20528，后面 48 个编号仅在芯鑫出现。',['345','406','407','174-7']);
+ fact('f25','o4','附件 4','从 0025 追至采购订单 4','D205 下游栏的合同号和续页 D206 合读，核对补充协议（伍）。',['lot205','customer','206-clause','term']);
+ fact('o4','js32','清单','可点数的 32 台','D206 写明回租范围，末行资产号 YZS30032，合计 32 台。',['lot205','206-clause','206-end']);
+ edge('js32','n64','拟合','guess','32 台可能只是整单的一部分','对 990 个整数模拟，64 的误差最低。月租另测五种设置，三种偏向 33，另两种偏向 57。仍缺完整订单或验收单。',['206-clause','206-end','term','207-price']);
+}
+const hypothesis=finance?'n64':'estimate';
 const mk=(tag,cls,txt)=>{
  const el=document.createElement(tag);el.className=cls||'';
  if(txt)el.textContent=txt;
@@ -217,11 +278,18 @@ const allItems=[...Object.values(nodes),...edges];
 // Extend the highlight to the relevant financing records without changing line styles.
 const batchPath=['b-f25','f25-ys','ys-units','units-estimate','advance-b'];
 const traces={a:['a-f5','f5-ys','f5-kh'],b:[...batchPath,'f25-px'],estimate:batchPath,'units-estimate':batchPath};
+if(finance)Object.assign(traces,{
+ a:['a-f5','f5-ord2','ord2-xin'], b:['b-f25','f25-o4','o4-js32'],
+ xin:['f5-ord2','ord2-xin','xin-two','xin-five','two-five'],same:['py-same','xin-same','xin-two','xin-five'],
+ n64:['f25-o4','o4-js32','js32-n64']
+});
 const readings={
+ 'xin-chain':['核对三份质押','ord2','f5','f5-ord2','ord2-xin','xin','xin-two','xin-five','two-five','two','five'],
+ overlap:['查 528 个同号','same','py','buyer-py','py-same','xin-same','xin','two','five'],
  'b-evidence':['核对 0025 与 B','advance','advance-b','b','b-buyer','b-f25','f25'],
  expanded:['查看全部拟合排名','mihoyo','mihoyo-a','mihoyo-b'],
  scale8192:['复算批数与卡数','units','ys-units','estimate','units-estimate'],
- 'order4-test':['看订单 4 的四种台数','px','f25-px']
+ 'order4-test':['复算订单 4 台数','o4','f25-o4','o4-js32','js32','n64','js32-n64','f25','px','f25-px']
 };
 const join=(e,id)=>e.a===id||e.b===id;
 let selected=nodes.buyer;
@@ -237,6 +305,7 @@ function evidence(item) {
   choices.append(next);
  }
  details.append(choices);
+ if(!finance&&['buyer','a','b','f5','f25','estimate','px','f25-px'].includes(item.id))details.append(link('查看订单与融资图 ↗','ys.html?view=finance#relations','r-read'));
  for(const [anchor,[text,...ids]] of Object.entries(readings)){
   if(ids.includes(item.id))details.append(link(text+' ↗','index.html#'+anchor,'r-read'));
  }
@@ -282,10 +351,10 @@ function update(){
   it.button.setAttribute('aria-pressed',String(it===selected));
   if(!it.a)it.button.classList.toggle('linked',ids.includes(it.id));
  }
- nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
- nodes.estimate.button.hidden=noGuesses.checked;
- root.querySelector('[data-trace=estimate]').hidden=noGuesses.checked;
- root.querySelector('#r-pick option[value="estimate"]').disabled=noGuesses.checked;
+ if(!finance)nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
+ nodes[hypothesis].button.hidden=noGuesses.checked;
+ root.querySelector('[data-trace='+hypothesis+']').hidden=noGuesses.checked;
+ root.querySelector('#r-pick option[value="'+hypothesis+'"]').disabled=noGuesses.checked;
  evidence(selected);
 }
 function select(item){
@@ -321,10 +390,10 @@ function place(el,x,y){
 function arrange(){
  const w=map.clientWidth,h=map.clientHeight;
  if(!w)return;
- const bw=nodes.mo.button.offsetWidth,bh=nodes.mo.button.offsetHeight;
- const left=bw/2+(w<480?6:20),right=w-bw/2-(w<480?26:39),top=bh/2+20;
+ const bw=nodes.buyer.button.offsetWidth,bh=nodes.buyer.button.offsetHeight;
+ const left=bw/2+(w<480?6:20),right=finance?w-left:w-bw/2-(w<480?26:39),top=bh/2+(finance&&w<450?29:20);
  for(const n of Object.values(nodes)){
-  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/10;
+  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/(finance?4:10);
   place(n.button,n.cx,n.cy);
  }
  for(const e of edges){
@@ -338,10 +407,11 @@ function arrange(){
    x=rail;y=b.cy+(a.cy-b.cy)*.34;
   }else if(dy===0){
    d='M '+(a.cx+dx*bw/2)+' '+y+' H '+(b.cx-dx*(bw/2+tip));
-   y-=17;
+   if(!finance||w>=450)y-=17;
+   else if(e.type==='order')y-=43;
   }else if(dx===0){
-   if(e.id==='b-f25')y+=(b.cy-a.cy)*.23;
-   if(e.id==='a-f5'||e.id==='b-f25')x+=e.id==='a-f5'?-bw*.24:bw*.24;
+   if(!finance&&e.id==='b-f25')y+=(b.cy-a.cy)*.23;
+   if(!finance&&(e.id==='a-f5'||e.id==='b-f25'))x+=e.id==='a-f5'?-bw*.24:bw*.24;
    d='M '+x+' '+(a.cy+dy*bh/2)+' V '+(b.cy-dy*(bh/2+tip));
   }else{
    const start=a.cx+dx*bw*.27,end=b.cx-dx*bw*.27;
@@ -360,7 +430,7 @@ function mount(){
 small.addEventListener('change',mount);
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 noGuesses.onchange=()=>{
- if(noGuesses.checked&&(selected.type==='guess'||selected===nodes.estimate))selected=nodes.buyer;
+ if(noGuesses.checked&&(selected.type==='guess'||selected===nodes[hypothesis]))selected=nodes.buyer;
  arrange();update();
 };
 root.querySelector('#r-pick').onchange=e=>{
@@ -372,7 +442,7 @@ for(const n of Object.values(nodes))root.querySelector('#r-pick').add(new Option
 for(const btn of root.querySelectorAll('[data-trace]')){
  btn.onclick=()=>{
   const item=nodes[btn.dataset.trace];
-  if(item===nodes.estimate&&noGuesses.checked){noGuesses.checked=false;arrange();}
+  if(item===nodes[hypothesis]&&noGuesses.checked){noGuesses.checked=false;arrange();}
   select(item);
   if(!small.matches)item.button.scrollIntoView({block:'center'});
  };
