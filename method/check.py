@@ -36,8 +36,8 @@ arr=json.loads((d/'grids.js').read_text('utf8').split('=',1)[1].strip().rstrip('
 def flat(rows):return [v for row in rows for v in row]
 def score(a,b):return round(math.sqrt(sum((i-j)**2 for i,j in zip(flat(a),flat(b)))/len(flat(a))),2)
 out=[[score(cell['raw'],g) for g in cell['models']] for cell in arr[0]]
-assert out==[[14.36,31.56,32.86],[3.62,10.33,11.54],[2.76,20.12,22.85]]
-print('Rows D033, D205, D207. Columns Tianming, Yingtie, Liyue.',out)
+assert out==[[14.36,31.56,32.86,31.46],[3.62,10.33,11.54,9.26],[2.76,20.12,22.85,18.79]]
+print('Rows D033, D205, D207. Columns Tianming, Yingtie, Liyue, Mifa.',out)
 # Use the pledge amount, not the separate equipment valuation. D046 splits
 # D016 into 0024 and 0025. Count only the YZS10xxx range in the latter.
 pledges={r[0]:Decimal(r[5]) for r in l if r[4]=='质押财产价值'}
@@ -57,4 +57,8 @@ assert sum(int(r[8]) for r in s[14:16])==192
 assert sum(int(r[8]) for r in s[12:18])==528
 assert len(set(r[4] for r in read('hk-filings')))==11
 print('Conditional monthly amounts in CNY per asset ID:',[r[-1] for r in checks])
+from expanded.build import build
+assert build()==(d/'fit.js').read_text('utf8')
+assert pledges['D029']*8/10-Decimal('1075015503.19')==Decimal('184496.81')
+assert pledges['D203']/60/32==660000
 print('All internal checks passed. They do not establish real-world identities.')

@@ -14,7 +14,20 @@ const hkex = 'https://www.hkexnews.hk/listedco/listconews/';
 const cr = 'https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_';
 const sd = 'https://www.shuididp.cn/yp-';
 const cite = (image,label,url) => ({image:'assets/'+image+'.png',label,url});
+const interim=cn+'2026-08-18/1225478556.PDF#page=';
 const documents = {
+  early:cite('evidence/d029-contract','D029 · 0025 的初始质押','index.html#D029'),
+  fee:cite('evidence/prepay','B 公告第 3 页 · 预付与抵扣',cn+'2026-06-02/1225344649.PDF#page=3'),
+  half:cite('evidence/half-year','半年报第 22 页 · 两笔五年期订单',interim+'22'),
+  assurance:cite('evidence/h1-guarantee','半年报第 58 页 · 履约担保',interim+'58'),
+  advance:cite('evidence/h1-lines','半年报第 145 页 · 合同负债',interim+'145'),
+  balance:cite('evidence/h1-balance','半年报第 146 页 · AI 业务服务款',interim+'146'),
+  clean:cite('evidence/d205-text','D205 · 明文校准与客户栏','index.html#D205'),
+  short205:cite('evidence/d205-short','D205 · 补充协议的短名称','index.html#D205'),
+  short207:cite('evidence/d207-short','D207 · 补充协议的短名称','index.html#D207'),
+  sy48:cite('suyin-056','D056 · 0748 号的 51 个编号','index.html#D056'),
+  pay48:cite('suyin-060','D060 · 0748 号的 5.202 亿元','index.html#D060'),
+  term:cite('evidence/d203-term','D203 · 订单 4 对应的应收款','index.html#D203'),
   a: cite('evidence/order-a','5 月 6 日公告 · A 框架，第 1 页',cn+'2026-05-06/1225277440.PDF#page=1'),
   b: cite('evidence/order-b','6 月 2 日公告 · B 合同，第 1 页',cn+'2026-06-02/1225344649.PDF#page=1'),
   c: cite('evidence/order-c','7 月 11 日公告 · C 合同，第 1 页',cn+'2026-07-11/1225420208.PDF#page=1'),
@@ -75,11 +88,17 @@ node('rep',1,0,'曹默渐','法定代表人','曹默渐 · 上海子公司法定
 node('sh',2,0,'上海云智算','上海子公司','上海东阳光云智算数据服务有限公司',
  '股东会材料列出东莞云智算持股 100%，下一页写明法定代表人。三笔公告列明的服务提供方都是东莞公司。',['owner','rep']);
 node('mihoyo',1,1,'米哈游天命','客户候选','上海米哈游天命科技有限公司',
- '公司全名能在专利申请人栏查到。登记中的债务人名称被遮挡，排版比对只能筛选候选。三笔公告都没有写出米哈游天命。',['patent','debtor','customer','pledge']);
+ '天命在 171 个同长度名称的三处固定排版检验中都排第一。D205 用明文校准扩至 1,392 个名称后仍排第一。三份公告均未写出它的全名。',['clean','pledge','debtor','short205','short207','patent']);
 node('a',0,2,'A 框架','160–190 亿','A 框架 · 预计 160 至 190 亿元',
  '5 月 6 日公告披露框架合同。D112 同段写出 A 公司与 0005，沿这个号码可以查到 YS 和 KH 两类采购代码。公告没有写出客户全名。',['a','anchor','first','bridge']);
+node('advance',2,1,'预收服务款','约 10.75 亿','东阳光半年报 · 预收服务款',
+ '截至 6 月底，预收服务款为 1,075,015,503.19 元。公司将变动主要归因于 AI 业务。集团期末余额没有细分到付款人或合同。',['advance','balance']);
+node('units',1,6,'128 个编号','苏银 · 两组','从两张清单读出 77 和 51',
+ 'D042 第二行列出 YZS10001 至 10077，D056 续至 10128，采购号都含 YS。D042 另列 YZS11001，质押清单也列有 0024。把这 128 个编号归给 0025 订单 1 依赖设备和应收分项的配对。',['syLease','sy48','syPledge','pay48']);
+node('estimate',1,7,'8,192 张卡','假设情景','8,192 张卡需要三个乘数',
+ '128 个编号 × 假设 8 批 × 假设每台 8 卡。批数来自预收余额倒推。没有八批清单、装卡配置或实名验收记录，不能据此确认米哈游的用量。',['early','balance','fee','syLease','sy48']);
 node('b',2,2,'B 合同','100–120 亿','B 合同 · 预计 100 至 120 亿元',
- '6 月 2 日公告使用 B 代称。只有在 B 对应 0025 的假设成立时，才值得沿这条线查 YS 和 PX。尚无同时写出 B 和合同号的登记。',['b','liquid','customer']);
+ '6 月 2 日公告使用 B 代称。只有在 B 对应 0025 的假设成立时，才值得沿这条线查 YS 和 PX。尚无同时写出 B 和合同号的登记。',['b','fee','early','half','balance']);
 node('c',1,2,'C 合同','130–150 亿','C 合同 · 预计 130 至 150 亿元',
  '7 月 11 日公告列出 C，未给全名。现有材料不能把 C 单独对应到某个合同编号或采购批次。也不能只因代称不同就认定三家客户互不相同。',['c']);
 node('buyer',1,3,'东阳光云智算','东莞 · 采购方','东莞东阳光云智算科技有限公司',
@@ -87,13 +106,13 @@ node('buyer',1,3,'东阳光云智算','东莞 · 采购方','东莞东阳光云�
 node('f5',0,4,'合同 0005','订单 1、2','HT-20260430-0005',
  'D112 把 A 公司和订单 2 写在一起。设备线索来自同一框架下的订单 1，兴业 133 号对应 YS，287 和 298 号对应 KH。',['anchor','first','lot031','bridge','lot142','lot143']);
 node('f25',2,4,'合同 0025','订单 1、4','HT-20260601-0025',
- '苏银 0747 的设备、应收清单可交叉查到 YS 与订单 1。基石的设备清单把 PX 与下游 0025 放在同一张表，续页写出订单 4。',['liquid','syLease','syPledge','lot205','px','fourth']);
+ '苏银 0747 的设备、应收清单可交叉查到 YS 与订单 1。基石的设备清单把 PX 与下游 0025 放在同一张表，续页写出订单 4。',['early','liquid','syLease','syPledge','sy48','pay48','lot205','px','fourth','term']);
 node('kh',0,5,'KH 采购','兴业金租','KH · 两批服务器',
  '两份租赁清单可读到 YZS-KH-20260728 和 YZS-KH-20260806。D107 把它们的租赁合同号连到 0005 订单 1。供应商全名未公开。',['lot142','lot143','bridge']);
 node('ys',1,5,'YS 采购','销方未明','YS · 两份合同都有关联',
  '先在兴业 133 号清单找到 0518，再在苏银 0747 号找到 0701。5 月已有 YS，早于鲲和、浦象成立。仅凭代码无法确认销方，更无法认定进口人。',['lot031','first','syLease','syPledge']);
 node('px',2,5,'PX 采购','基石 · 32 台','PX · 32 台设备的采购栏',
- '从同一张表的左栏读 YZS-PX-20261012，右栏读下游合同 0025。第 4 号订单属于这份合同，不能另算一笔百亿订单。',['px','lot205','customer','fourth']);
+ '从同一张表的左栏读 YZS-PX-20261012，右栏读下游合同 0025。第 4 号订单属于这份合同，不能另算一笔百亿订单。',['px','lot205','customer','fourth','term']);
 node('mo',0,10,'毛杰','Mo Kit','毛杰 · Mo Kit',
  '年报列出他在国际投资和药业投资的董事职务。另一份通函记录他在控股公司的持股。两份文件的披露时间不同，均未指明他是香港昌能的董事。',['director','shares']);
 node('hold',1,10,'南北兄弟控股','I · 2023','North & South Brother Investment Holdings Limited',
@@ -131,17 +150,23 @@ edge('rep','sh','任职','role','上海云智算的法定代表人',
 edge('inventor','mihoyo','专利署名','patent','谁申请，谁发明？',
  'CN114780206A 首页的（71）申请人是上海米哈游天命科技有限公司，（72）发明人为曹默渐。第二份申请也有同名署名。两栏都没有说明当前劳动关系。',['patent','game']);
 edge('mihoyo','a','候选','guess','米哈游天命是 A 吗？',
- '从 D112 的 A 公司回查同一框架的订单 1。D033 债务人栏换行位置与候选名称相容，遮挡下的文字仍不可辨。专利署名不能补上这个缺口。',['anchor','first','debtor','a']);
+ 'D112 同列 A 与 0005。订单 1 的 D033 在 171 个等长名称中最接近天命，但首行曾用“上海米哈游”校准。还要假设订单 1 和订单 2 的付款人相同。',['anchor','first','debtor','a']);
 edge('mihoyo','b','候选','guess','米哈游天命是 B 吗？',
- '要成立，需要同时确认 0025 对应公告 B，以及登记中的客户就是米哈游天命。D205 横排和 D207 分行的遮挡可供比较，两项都还没得到实名合同验证。',['customer','pledge','b']);
+ '待核实两件事。先看 0025 的客户栏，171 个等长名称分别重拟合，天命在 D205 和 D207 排第一，两处三字片段也最像“米哈游”。两表同源，不能确认签约方。其次，0025 对应 B 仍靠时间和金额推断。',['clean','pledge','short205','short207','b','early']);
+edge('advance','b','10%？','guess','预收款来自 B 吗？',
+ '按 B 公告，全部下单后 10% 预付约 10 至 12 亿元。预收服务款余额在这个范围内，但税额、抵扣进度和其他客户都可能影响余额。未见能对上 0025 的付款凭证。',['fee','advance','balance']);
+edge('ys','units','77＋51','trade','两组 YS 清单的连续编号',
+ '在苏银 0747 的第二行和 0748 的设备栏找同一采购号 YZS-YS-20260701-001。共 128 个连续编号。按 0025 两笔应收分项平摊，都为每编号 1,020 万元。',['syLease','sy48','syPledge','pay48']);
+edge('units','estimate','外推','guess','为什么假设有八批？',
+ '半年报预收服务款除以 10%，再除以 D029 的 13.44 亿元，约为 7.999。取整后假定有八批，且每批 128 台、每台八卡。用后来两笔合计 13.056 亿元代入，同样八批的预付款就差了约 3,054 万元。',['early','balance','fee','syPledge','pay48']);
 for(const [id,date] of [['a','05.06'],['b','06.02'],['c','07.11']]){
  const n=nodes[id];
  edge(id,'buyer',date,'order',n.label+'与东莞云智算',n.note,n.refs);
 }
 edge('a','f5','同列 A','match','D112 写出 A 公司与 0005',
  '芯鑫变更登记把 A 公司、框架合同 0005 和采购订单 2 写在同一段。该对应有直接文字支持，仍依赖登记与公告的 A 代称一致，公告没有给出合同号。',['anchor','a']);
-edge('b','f25','待核','guess','0025 能对应上 B 吗？',
- '合同编号含 20260601，紧邻 6 月 2 日公告。D030 有液冷和订单 1，D205 又列出相同编号。日期接近不足以排除其他业务，尚缺同时写明 B 与 0025 的文件。',['b','liquid','customer']);
+edge('b','f25','待核','guess','0025 为什么优先对照 B？',
+ '编号日期与 B 披露消息同日。7 月 6 日已有 0025，早于 C 生效。半年报指出 5 月、6 月签约，预收服务款与 B 的 10% 预付量级相符。但 D046 还有另一份液冷合同 0024，缺同时写明 B 和 0025 的文件。',['early','b','half','assurance','fee','balance','syPledge']);
 edge('buyer','f5','应收','trade','东莞云智算与 0005',
  'D003 列明东莞云智算将 0005 订单 1 项下应收账款用于质押。D107 再次引用该订单，列出另一组融资合同号。',['first','bridge']);
 edge('buyer','f25','下游','trade','东莞云智算与 0025',
@@ -190,7 +215,14 @@ function link(text,url,cls){
 }
 const allItems=[...Object.values(nodes),...edges];
 // Extend the highlight to the relevant financing records without changing line styles.
-const traces={a:['a-f5','f5-ys','f5-kh'],b:['b-f25','f25-ys','f25-px']};
+const batchPath=['b-f25','f25-ys','ys-units','units-estimate','advance-b'];
+const traces={a:['a-f5','f5-ys','f5-kh'],b:[...batchPath,'f25-px'],estimate:batchPath,'units-estimate':batchPath};
+const readings={
+ 'b-evidence':['核对 0025 与 B','advance','advance-b','b','b-buyer','b-f25','f25'],
+ expanded:['查看全部拟合排名','mihoyo','mihoyo-a','mihoyo-b'],
+ scale8192:['复算批数与卡数','units','ys-units','estimate','units-estimate'],
+ 'order4-test':['看订单 4 的四种台数','px','f25-px']
+};
 const join=(e,id)=>e.a===id||e.b===id;
 let selected=nodes.buyer;
 const shortName=n=>['int','pharma','inventor','rep'].includes(n.id)?n.label+' · '+n.sub:n.label;
@@ -205,6 +237,9 @@ function evidence(item) {
   choices.append(next);
  }
  details.append(choices);
+ for(const [anchor,[text,...ids]] of Object.entries(readings)){
+  if(ids.includes(item.id))details.append(link(text+' ↗','index.html#'+anchor,'r-read'));
+ }
  const sources=mk('div','r-docs');
  function directory(){
   if(!item.where.length)return;
@@ -248,6 +283,9 @@ function update(){
   if(!it.a)it.button.classList.toggle('linked',ids.includes(it.id));
  }
  nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
+ nodes.estimate.button.hidden=noGuesses.checked;
+ root.querySelector('[data-trace=estimate]').hidden=noGuesses.checked;
+ root.querySelector('#r-pick option[value="estimate"]').disabled=noGuesses.checked;
  evidence(selected);
 }
 function select(item){
@@ -322,7 +360,7 @@ function mount(){
 small.addEventListener('change',mount);
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 noGuesses.onchange=()=>{
- if(noGuesses.checked&&selected.type==='guess')selected=nodes.buyer;
+ if(noGuesses.checked&&(selected.type==='guess'||selected===nodes.estimate))selected=nodes.buyer;
  arrange();update();
 };
 root.querySelector('#r-pick').onchange=e=>{
@@ -331,6 +369,14 @@ root.querySelector('#r-pick').onchange=e=>{
  e.target.value='';
 };
 for(const n of Object.values(nodes))root.querySelector('#r-pick').add(new Option(n.title,n.id));
+for(const btn of root.querySelectorAll('[data-trace]')){
+ btn.onclick=()=>{
+  const item=nodes[btn.dataset.trace];
+  if(item===nodes.estimate&&noGuesses.checked){noGuesses.checked=false;arrange();}
+  select(item);
+  if(!small.matches)item.button.scrollIntoView({block:'center'});
+ };
+}
 root.querySelector('.r-start').onclick=()=>select(selected);
 mount();update();
 new ResizeObserver(arrange).observe(map);

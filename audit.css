@@ -1,0 +1,29 @@
+#tabs button{padding-inline:5px}
+.audit-fields,.audit-pager,.batch-ends,.audit-formula,#rent-options{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.audit-fields{margin:18px 0;gap:16px}
+.audit-fields label,.audit-box label{display:block;flex:1;min-width:0;font-size:14px}
+.audit-fields select,.audit-fields input{display:block;width:100%;font-size:16px;line-height:1.5;height:44px;margin:5px 0;padding:6px 9px}
+.audit-box table{margin:12px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.audit-box th,.audit-box td{text-align:right;font-weight:400}
+.audit-box th:first-child,.audit-box td:first-child,.fit-table th:nth-child(2),.fit-table td:nth-child(2){text-align:left}
+.audit-box tbody tr:first-child{background:transparent;font-weight:400}
+.fit-table td:nth-child(2),.fit-table th:nth-child(2){font-family:inherit;overflow-wrap:anywhere}
+.fit-table th:first-child{width:13%}
+.fit-table td:last-child{width:21%}
+.audit-pager{margin:18px 0;font-size:14px}
+.audit-pager button:disabled{opacity:.45;cursor:default}
+.audit-box input[type=range]{cursor:pointer;accent-color:var(--ink);padding:0;margin:7px 0;height:24px}
+.audit-formula{margin:22px 0 26px;color:var(--dim);gap:3px;font-family:var(--mono)}
+.audit-formula span,.audit-formula strong{font-size:clamp(22px,4vw,34px);line-height:1.4;color:var(--ink);text-align:center}
+.audit-formula small{font:13px/1.6 system-ui;display:block;color:var(--dim)}
+.batch-ends{font-size:13px;color:var(--dim)}
+.audit-box p{margin:15px 0 8px;font-size:16px}
+#rent-options{flex-wrap:wrap;justify-content:flex-start;gap:6px}
+#rent-options button{padding:5px 9px;font-size:14px}
+#rent-result{font-weight:600}
+@media(max-width:620px){
+ .audit-fields{display:block;margin:12px 0}.audit-fields label+label{margin-top:9px}
+ .audit-box table{font-size:13px}.audit-box td,.audit-box th{padding:8px 2px}
+ .audit-formula span,.audit-formula strong{font-size:19px}
+ .audit-formula small{font-size:11px}.audit-formula{font-size:12px}
+}

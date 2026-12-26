@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>东阳光的算力卖给了谁？从两份合同追到米哈游天命</title>
 <meta name="description" content="逐一核对 63 份登记证明与 78 份附件，检验米哈游天命的客户假说，追查庆阳的服务器、算力卡和设备供应商。含原图节选、可交互的色块对照和复核代码。">
-<link rel="stylesheet" href="style.css?v=6"><link rel="icon" href="assets/mark.svg"></head>
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="audit.css?v=1"><link rel="icon" href="assets/mark.svg"></head>
 <body id="top"><div id="progress"></div><header><a class="brand" href="index.html"><img src="assets/mark.svg" width="30" height="30" alt="">算力档案</a><span class="en">COMPUTE ARCHIVE</span>
 <div class="menu"><a href="index.html" aria-current="page">调查正文</a><a href="ys.html" >供应链专题</a><a href="ys.html#relations">关系图</a><a href="index.html#sources" class="source-menu">资料索引</a><a class="git" href="https://github.com/be4e5dc9-ai/compute-contracts">GitHub ↗</a></div></header><main><div class="hero "><div class="copy"><div class="overline"><span></span>商业调查<i></i><time>2026.12.26</time></div><h1>东阳光的算力<br>卖给了谁？</h1><p>三笔百亿订单，两个反复出现的合同号。沿着被遮挡的债务人清单，追查米哈游天命与东阳光云智算的关系。</p>
 <div class="action"><a class="go" href="#overview">开始阅读　↓</a><a class="more" href="#a-route">查看关键证据 <span>↗</span></a></div></div>
@@ -11,8 +11,9 @@
 <div class="layout"><aside><nav aria-label="阅读目录"><b>阅读目录</b><a href="#orders"><span>01</span>三笔百亿订单</a><a href="#contract"><span>02</span>合同号与客户</a><a href="#method"><span>03</span>公司名检验</a><a href="#people"><span>04</span>同名线索</a><a href="#license"><span>05</span>芯片出口许可</a><a href="#hardware"><span>06</span>服务器与算力卡</a><a href="#b300"><span>07</span>B300 的依据</a><a href="#supply"><span>08</span>供应商与进口商</a><a href="#sources"><span>09</span>资料与复核</a></nav></aside><article id="overview">
 <div class="lead"><div class="kicker">调查摘要</div><h2>两份文件如何指向米哈游天命？</h2>
 <p>两份关键文件相隔三个月。8 月的登记写出“A 公司”，5 月的清单留下了被遮挡的债务人名称。把它们连起来的是同一个框架合同号 <code>HT-20260430-0005</code>。</p>
-<p>在天命、影铁、璃月三家候选中，<strong>上海米哈游天命科技有限公司</strong>与三处遮挡图像最吻合。登记没有直接写明它就是 A。另一份液冷合同也指向同一候选，但它能否对应 B 仍待核实。C 的买方尚无足够线索。</p>
-<div class="guide"><a href="#contract"><b>找客户</b><span>哪份登记写明了 A 公司？</span>↘</a><a href="#people"><b>对姓名</b><span>在股东会材料和专利首页找“曹默渐”</span>↘</a><a href="#fleet"><b>查设备</b><span>1,713 个编号能追到哪一批？</span>↘</a><a href="#b300"><b>辨卡型</b><span>哪些数字支持八卡 B300 的推测？</span>↘</a><a href="ys.html#relations"><b>关系图</b><span>从米哈游天命、三笔订单追到采购与股权</span>↗</a></div></div>
+<p>另一份液冷合同 <code>HT-20260601-0025</code> 的时间和金额线索指向 B。扩大对照后，<strong>上海米哈游天命科技有限公司</strong>在两份合同的三处遮挡中都最吻合。公告和登记仍未将这个全名与 A 或 B 对上，不能据此把两单算给同一家客户。</p>
+<p>若把 0025 的 128 个设备编号按八批、每台八卡外推，会得到 <a href="#scale8192">8,192 张卡</a>。下文把清单能数出的部分、从金额倒推的倍数和未知的机型逐项拆开。</p>
+<div class="guide"><a href="#contract"><b>找客户</b><span>哪份登记写明了 A 公司？</span>↘</a><a href="#b-evidence"><b>核合同</b><span>预收服务款能把 0025 连到 B 吗？</span>↘</a><a href="#expanded"><b>比名称</b><span>在 1,392 个名称中检验客户栏</span>↘</a><a href="#scale8192"><b>算规模</b><span>8,192 张卡需要哪些假设？</span>↘</a><a href="#people"><b>对姓名</b><span>在股东会材料和专利首页找“曹默渐”</span>↘</a><a href="#fleet"><b>查设备</b><span>1,713 个编号能追到哪一批？</span>↘</a><a href="#b300"><b>辨卡型</b><span>哪些数字支持八卡 B300 的推测？</span>↘</a><a href="ys.html#relations"><b>关系图</b><span>从米哈游天命、三笔订单追到采购与股权</span>↗</a></div></div>
 
 <section id="orders"><div class="kicker">01　/　三笔百亿订单</div><h2>三笔合同，三个代称</h2>
 <p>2026 年 5 月到 7 月，广东东阳光科技控股股份有限公司（600673）接连披露三笔大单。负责交付的是控股子公司<strong>东莞东阳光云智算科技有限公司</strong>，下文简称东莞云智算。它采购、部署服务器，客户验收后按月支付算力服务费。要找的是向它购买服务的合同主体，至于谁最终使用这些计算资源，还要另找证据。</p>
@@ -52,8 +53,18 @@
 <details><summary>展开看订单 4 与 32 台设备的对应关系</summary><figure><a href="assets/order.png" class="zoom" aria-label="查看大图，登记正文将补充协议（伍）与订单 4 相连。"><img src="assets/order.png" width="1272" height="183" alt="登记正文将补充协议（伍）与订单 4 相连。" loading="lazy"></a><figcaption><a class="ref" href="#D203">D203</a>　登记正文将补充协议（伍）与订单 4 相连。</figcaption></figure> <figure><a href="assets/order4.png" class="zoom" aria-label="查看大图，租赁物清单续页局部。"><img src="assets/order4.png" width="320" height="339" alt="租赁物清单续页局部。" loading="lazy"></a><figcaption><a class="ref" href="#D206">D206</a>　租赁物清单续页局部。</figcaption></figure></details>
 <p>7 月 6 日，苏银金租已在 <a class="ref" href="#D029">D029</a> 中引用 0025，称其为框架合同。8 月 10 日的变更登记 <a class="ref" href="#D030">D030</a> 明写《算力服务（液冷）采购合同》和采购订单 1。前后用词有变化，编号始终一致。</p>
 <figure><a href="assets/liquid.png" class="zoom" aria-label="查看大图，苏银变更登记第 2 页，液冷合同和订单编号均可辨认。"><img src="assets/liquid.png" width="1272" height="177" alt="苏银变更登记第 2 页，液冷合同和订单编号均可辨认。" loading="lazy"></a><figcaption><a class="ref" href="#D030">D030</a>　苏银变更登记第 2 页，液冷合同和订单编号均可辨认。</figcaption></figure>
-<div class="note"><b>0025 与 B 公告有哪些吻合点？</b><p>编号里的 6 月 1 日紧邻 B 公告，首次可见登记早于 C 的 7 月 10 日生效日，且半年报确认上半年有两笔大单。这些都支持 B。但编号日期未必是签约日期，附件里也没找到 B 公告特有的 10% 预付款条款。0025 仍可能属于另一笔业务。</p></div>
-
+<h3 id="b-evidence">0025 对得上 B 的预付款吗？</h3>
+<p><a href="https://www.nbd.com.cn/articles/2026-06-02/4414735.html">6 月 1 日晚</a>，东阳光披露了 B 订单。0025 编号中的 20260601 恰好是这一天。更有用的时间界限是 7 月 6 日。苏银金租的初始登记已经写明 0025，早于 <a href="https://static.cninfo.com.cn/finalpage/2026-07-11/1225420208.PDF#page=3">C 合同的 7 月 10 日生效日</a>。</p>
+<figure class="proof"><a class="zoom" href="assets/evidence/d029-contract.png" aria-label="放大查看 D029"><img loading="lazy" src="assets/evidence/d029-contract.png" width="1312" height="300" alt="看同一页的 0748 号、13.44 亿元和下方的 0025。"></a><figcaption><a class="ref" href="#D029">D029</a>　看同一页的 0748 号、13.44 亿元和下方的 0025。</figcaption></figure>
+<p>半年报说，上半年落地两笔五年期大单，共 260 至 310 亿元，正好是 A 与 B 公告金额相加。履约担保的注释把签署时间分别列为 5 月和 6 月。D112 已给出 A 和 0005 的联系，因而 0025 是查 B 的首选。也要留意，0005 编号里的 0430 与半年报的 5 月并不一致，不能直接把编号当签约日。</p>
+<figure class="proof"><a class="zoom" href="assets/evidence/half-year.png" aria-label="放大查看 半年报 · 第 22 页"><img loading="lazy" src="assets/evidence/half-year.png" width="1383" height="306" alt="两笔五年期订单的合计预计规模。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=22">半年报 · 第 22 页</a>　两笔五年期订单的合计预计规模。</figcaption></figure>
+<figure class="proof"><a class="zoom" href="assets/evidence/h1-guarantee.png" aria-label="放大查看 半年报 · 第 58 页"><img loading="lazy" src="assets/evidence/h1-guarantee.png" width="1698" height="89" alt="履约担保注释分别提到 5 月和 6 月。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=58">半年报 · 第 58 页</a>　履约担保注释分别提到 5 月和 6 月。</figcaption></figure>
+<p>B 公告有一条可以查账的约定。客户按订单总额预付 10%，随后在 60 个月内均摊抵扣，东莞云智算用到货服务器未抵押的差额权益提供担保。假如 100 至 120 亿元全部下单并预付，预付款应在 10 至 12 亿元之间。</p>
+<figure class="proof"><a class="zoom" href="assets/evidence/prepay.png" aria-label="放大查看 B 公告 · 第 3 页"><img loading="lazy" src="assets/evidence/prepay.png" width="1302" height="288" alt="抵扣的是未来服务费，不能在合同总价上再加 10%。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-06-02/1225344649.PDF#page=3">B 公告 · 第 3 页</a>　抵扣的是未来服务费，不能在合同总价上再加 10%。</figcaption></figure>
+<figure class="proof"><a class="zoom" href="assets/evidence/h1-lines.png" aria-label="放大查看 半年报 · 第 145 页"><img loading="lazy" src="assets/evidence/h1-lines.png" width="1082" height="346" alt="取预收服务款一行。合计还包含了预收货款。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=145">半年报 · 第 145 页</a>　取预收服务款一行。合计还包含了预收货款。</figcaption></figure>
+<figure class="proof"><a class="zoom" href="assets/evidence/h1-balance.png" aria-label="放大查看 半年报 · 第 146 页"><img loading="lazy" src="assets/evidence/h1-balance.png" width="1096" height="139" alt="公司将变动主要归因于预收 AI 业务服务款。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-08-18/1225478556.PDF#page=146">半年报 · 第 146 页</a>　公司将变动主要归因于预收 AI 业务服务款。</figcaption></figure>
+<p>6 月末预收服务款为 <strong>1,075,015,503.19 元</strong>。直接除以 10%，得到约 107.50 亿元，落在 B 的区间内。半年报列的是集团期末余额，客户构成、税额、实际下单与抵扣进度都可能影响它。这个数能说明量级相符，无法从中识别付款方。</p>
+<div class="note"><b>还差一份可以对号的文件</b><p><a class="ref" href="#D046">D046</a> 同时列出 0024 和 0025，两份都有液冷字样。现有材料中未见把 B 与 0025 同列的原件，也没找到带这个合同号的 10% 付款或逐月抵扣凭证。<a href="#scale8192">看 13.44 亿元怎样引出八批假设 ↓</a></p></div>
 <h3>同一个 0025，为什么会出现两个金额？</h3>
 <div class="log"><div><time>07.06</time><div><a class="ref" href="#D029">D029</a>　初始登记<strong>13.44 亿元</strong><small>列出框架合同、后续补充合同和采购订单。</small></div></div>
 <div><time>08.10</time><div><a class="ref" href="#D030">D030</a>　变更登记<strong>5.202 亿元</strong><small>明列液冷合同、补充协议（壹）（贰）及订单 1，订单号尾部为 01DYG。</small></div></div></div>
@@ -62,30 +73,45 @@
 <p>两份登记的编号前 12 位同为 <code>500011640000</code>。同一登记发生变更，质押描述也变得更具体。把两行相加会重复计算，把差额 8.238 亿元当作客户砍单也缺少依据。要判断采购量有无变化，还得看当事人签署的变更订单。</p><h3 id="c-route">为什么 C 仍然留空？</h3><p><a class="ref" href="#D016">D016</a> 还并列了另一份液冷合同 <code>HT-20260605-0024</code>。两份合同一起质押，不能推出买方相同，也不能把剩下的 0024 填给 C。要追 C，可以拿 7 月 10 日生效和特定违约情形下合同总额 50% 的违约金条款，去核对带有甲方名称的订单首页或补充协议。</p></section>
 
 <section id="method"><div class="kicker">03　/　公司名检验</div><h2>“天命”这两个字能对上吗？</h2>
-<p>把待检验的公司名分成三段。<strong>上海米哈游</strong>是待检验的前五字，<strong>科技有限公司</strong>是常见后缀，真正区分主体的只剩中间两个字。根据<a href="https://company.cnstock.com/company/scp_gsxw/202310/5136354.htm">上海证券报的工商变更报道</a>，天命、影铁、璃月三家公司拥有相同的前缀和后缀，字数也都一样。</p>
+<p>把待检验的公司名分成三段。<strong>上海米哈游</strong>是待检验的前五字，<strong>科技有限公司</strong>是常见后缀，真正区分主体的只剩中间两个字。根据<a href="https://company.cnstock.com/company/scp_gsxw/202310/5136354.htm">上海证券报的工商变更报道</a>，天命、影铁、璃月三家公司拥有相同的前缀和后缀，字数也都一样。这次又从<a href="https://www.nda.gov.cn/sjj/ywpd/sjzy/0211/ff808081-9b5e8626-019c-4a45d09b-06dd.pdf#page=89">备案名单第 178 项</a>补入上海米哈游秘法科技有限公司。</p>
 <p>马赛克会丢失笔画，很多不同的字能产生相近色块。这里从候选文字出发，用同版字体和字距模拟遮挡，再测量与原图的差异。这样可以检验猜想，无法凭空读回原文。</p>
 <div class="evidence-set" data-label="对照原始遮挡位置"><div data-pick="D033"><figure class="proof "><a class="zoom" href="assets/debtor.png" aria-label="放大查看，对照债务人栏的第一行。"><img loading="lazy" src="assets/debtor.png" width="1701" height="676" alt="对照债务人栏的第一行。"></a><figcaption><a class="ref" href="#D033">D033</a> 对照债务人栏的第一行。</figcaption></figure></div><div data-pick="D205"><figure class="proof "><a class="zoom" href="assets/customer.png" aria-label="放大查看，对照下游客户栏，名称在同一行。"><img loading="lazy" src="assets/customer.png" width="318" height="267" alt="对照下游客户栏，名称在同一行。"></a><figcaption><a class="ref" href="#D205">D205</a> 对照下游客户栏，名称在同一行。</figcaption></figure></div><div data-pick="D207"><figure class="proof "><a class="zoom" href="assets/pledge.png" aria-label="放大查看，对照债务人栏的第二行开头。"><img loading="lazy" src="assets/pledge.png" width="439" height="437" alt="对照债务人栏的第二行开头。"></a><figcaption><a class="ref" href="#D207">D207</a> 对照债务人栏的第二行开头。</figcaption></figure></div></div>
 <div class="viz" id="lab">
 <h3>切换候选，比较第六、七字</h3><small>上海米哈游<span id="choice">天命</span>科技有限公司　·　同一行的误差越低越接近</small>
-<div id="tabs" role="group" aria-label="选择公司名称中间两字"><button aria-pressed="true">天命</button><button aria-pressed="false">影铁</button><button aria-pressed="false">璃月</button></div>
-<div id="matrix" aria-live="polite"></div><small>两边使用同一对比度。不同图片的网格和字体不同，请在同一份附件内比较三个候选。</small></div>
+<div id="tabs" role="group" aria-label="选择公司名称中间两字"><button aria-pressed="true">天命</button><button aria-pressed="false">影铁</button><button aria-pressed="false">璃月</button><button aria-pressed="false">秘法</button></div>
+<div id="matrix" aria-live="polite"></div><small>两边使用同一对比度。不同图片的网格和字体不同，请在同一份附件内比较四个候选。</small></div>
 <table><thead>
 <tr><th>局部误差</th><th>D033</th><th>D205</th><th>D207</th></tr></thead><tbody>
 <tr><th>天命</th><td>14.36</td><td>3.62</td><td>2.76</td></tr>
 <tr><th>影铁</th><td>31.56</td><td>10.33</td><td>20.12</td></tr>
-<tr><th>璃月</th><td>32.86</td><td>11.54</td><td>22.85</td></tr></tbody></table>
-<p>在三张图上，天命的局部均方根误差（RMSE）都是三个候选中最低的。再允许每个候选各自调整位置、字距和字号，比较包含差异字的整行，排名依旧。尤其值得看的是 <a class="ref" href="#D207">D207</a>，第二行从“天命”起笔，少了前五字造成的相似性。</p>
-
-
-<h3>换一个角度读误差表</h3>
-<p>先只看 <a class="ref" href="#D205">D205</a>。天命与次近候选的误差相差 6.71。再看 <a class="ref" href="#D207">D207</a>，同样两种写法相差 17.36。差距变化提醒我们，换行会改变一格里混入多少相邻笔画。有些图更能区分这两个字，不能把三张图的分数简单相加。</p>
-<p>还有一个更严格的问题。假如公司名称根本不以“上海米哈游”开头，这三个候选还能帮我们找出正确答案吗？它们都带着同样的前五字，无论真正的公司是谁，比较程序总会给出一个最小值。因此结论必须保留“在这三家之中”这个前提。</p>
+<tr><th>璃月</th><td>32.86</td><td>11.54</td><td>22.85</td></tr><tr><th>秘法</th><td>31.46</td><td>9.26</td><td>18.79</td></tr></tbody></table>
+<p>比较第六、七字附近的局部均方根误差（RMSE），天命在这四个候选中都最低。D205 的第二名是秘法，D207 的第二行恰从区分主体的两个字开始，天命与秘法的差距更大。不同网格的分数不能相加。</p>
+<p>这四个全名都以“上海米哈游”开头。如果连前五字也猜错了呢？先看同份文件中的短名称，再把不同开头的企业放进来。</p>
 <p>在公司全称以外，<a class="ref" href="#D205">D205</a>、<a class="ref" href="#D207">D207</a> 的框架补充协议里还有一处短名称。明文可见“与东阳光关于”和“之框架补充协议”。把“米哈游”和“算力合作”分别放进两处空缺，模拟色块也接近原图。两处短名和长名称相互支持，但基石的两份附件来自同一笔业务，不能当成两家独立机构的确认。</p>
 <div class="extra" id="short"></div>
 <details><summary>复核方法、120 种字序与可能的误判</summary>
 <p><a class="ref" href="#D033">D033</a> 以约 20 像素为一个色块，在第一行前 17 列按“上海米哈游”调校，末 8 列留作局部比较。<a class="ref" href="#D205">D205</a>、<a class="ref" href="#D207">D207</a> 以 9 像素为格，从格子内部取中位数，用高分辨率字形的分块均值模拟。<a class="ref" href="#D205">D205</a> 可用上一行明文“科技有限公司”校准，同位置后缀灰度的相关系数约 0.9998。这项检查只验证版式。</p>
 <p>作为压力测试，固定首尾和排版，把“米哈游天命”五个字的 120 种顺序逐一代入。三张图里原顺序都排第一。<a class="ref" href="#D205">D205</a> 全行比较中，第一名 2.37，第二名 2.64，差距并不大。字序测试使用了同一组字，且调参时已知道候选，不能换算成命中概率。</p>
-<p>三个真实候选都在米哈游体系内，无法排除其他同长度企业。首五字假设、字体、压缩和笔刷边缘都会影响结果。其他公司只要在相同规则下拟合得更好，就值得重做判断。<a href="data/permutations.csv">查看全部排列</a> · <a href="https://github.com/be4e5dc9-ai/compute-contracts/tree/main/method">代码与参数</a></p></details></section>
+<p>上面的局部对照只改变了两个字。首五字假设、字体、压缩和笔刷边缘都会影响结果。其他公司只要在相同规则下拟合得更好，就值得重做判断。<a href="data/permutations.csv">查看全部排列</a> · <a href="https://github.com/be4e5dc9-ai/compute-contracts/tree/main/method">代码与参数</a></p></details>
+<h3 id="expanded">换掉前五字，天命还排第一吗？</h3>
+<p>我们从<a href="https://www.nda.gov.cn/sjj/ywpd/sjzy/0211/ff808081-9b5e8626-019c-4a45d09b-06dd.pdf#page=87">国家数据局的生成式人工智能服务备案企业名单</a>和<a href="https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/">国家新闻出版署 2025 年 11 月至 2026 年 5 月的游戏审批表</a>取出 1,379 个不重复的公司名，再加 13 个对照，合计 1,392 个。名单供图像比较使用，入选不表示与东阳光有业务往来。</p>
+<p>先限定与米哈游天命全名一样长的 <strong>171 个十三字名称</strong>。这一次连同前后缀一起比较。固定排版时，D033、D205、D207 都是天命第一、秘法第二。再让每个候选自行调整位置、字号、字距和灰度，D207 的第二名变成影铁，第一名仍是天命。</p>
+<div class="viz audit-box">
+<h3>查一家公司在这张图里排第几</h3>
+<div class="audit-fields"><label>图片与方法<select id="fit-mode">
+<option value="3">D205 · 固定排版</option><option value="4">D207 · 固定排版</option><option value="2">D033 · 固定排版</option><option value="5">D205 · 重新拟合</option><option value="6">D207 · 重新拟合</option><option value="1">D205 · 上行明文校准</option>
+</select></label><label>公司名称<input id="fit-query" type="search" placeholder="如米哈游、字节或稀宇"></label></div>
+<small id="fit-count" aria-live="polite"></small>
+<table class="fit-table"><thead><tr><th>排名</th><th>名称</th><th>误差 ↓</th></tr></thead><tbody id="fit-table"></tbody></table>
+<div class="audit-pager"><button id="fit-prev">上一页</button><span id="fit-pages"></span><button id="fit-next">下一页</button></div>
+<small>搜索保留原排名。前三组固定排版和两组重拟合限 13 字。选择“上行明文校准”可查全部长度。分数按整行或整栏的有效网格计算，与上方局部误差口径不同。<a href="method/expanded/same-length.csv" download>固定排版表 ↓</a>　<a href="method/expanded/refit.csv" download>重拟合表 ↓</a></small>
+</div>
+<figure class="proof"><a class="zoom" href="assets/evidence/d205-text.png" aria-label="放大查看 D205"><img loading="lazy" src="assets/evidence/d205-text.png" width="539" height="330" alt="上一行的东莞公司名清晰可见，下一行是被遮挡的客户名称。"></a><figcaption><a class="ref" href="#D205">D205</a>　上一行的东莞公司名清晰可见，下一行是被遮挡的客户名称。</figcaption></figure>
+<p>如果排版参数已经偏向天命呢？我们只用上行明文估计参数，向下移 42 像素再套入 1,392 个名称。天命误差 2.58，秘法 4.23，影铁 4.72。长名可能被窗口截断，短名可能多出空白，因此跨长度比较只检验结果是否稳定。</p>
+<div class="pair"><figure class="proof"><a class="zoom" href="assets/evidence/d205-short.png" aria-label="放大查看 D205"><img loading="lazy" src="assets/evidence/d205-short.png" width="539" height="217" alt="看书名号后、“与东阳光”前的空位。"></a><figcaption><a class="ref" href="#D205">D205</a>　看书名号后、“与东阳光”前的空位。</figcaption></figure><figure class="proof"><a class="zoom" href="assets/evidence/d207-short.png" aria-label="放大查看 D207"><img loading="lazy" src="assets/evidence/d207-short.png" width="509" height="158" alt="同一框架补充协议在质押栏中换行。"></a><figcaption><a class="ref" href="#D207">D207</a>　同一框架补充协议在质押栏中换行。</figcaption></figure></div>
+<p>把名单拆成 6,138 种不同的连续三字组合，逐一模拟短名位置。两处最吻合的都是“米哈游”，误差分别为 2.93、2.65。次近的“哈哈游”分别为 4.48、3.47。这些组合未必是企业实际使用的简称，短名也无法区分天命和秘法。</p>
+<div class="note"><b>哪一项检验最容易高估结果？</b><p>D033 原先用“上海米哈游”校准过首行，可能偏向这个前缀。D205 和 D207 同属一笔融资，可能共用底稿。候选名称事先已知，真实名称可能还在名单外。排名不能换算成命中概率，也不能证明 A、B 同属一个客户。</p><small><a href="method/expanded/list.tsv" download>样本名单 ↓</a>　<a href="method/expanded/transfer.csv" download>明文校准 ↓</a>　<a href="method/expanded/short.csv" download>三字组合 ↓</a>　<a href="https://github.com/be4e5dc9-ai/compute-contracts/tree/main/method/expanded">来源与代码 ↗</a></small></div>
+</section>
 <section id="people"><div class="kicker">04　/　同名线索</div><h2>两份文件，同一个名字</h2>
 <p>先看原件上的两个身份。东阳光股东会材料把<mark>曹默渐</mark>列为上海子公司的法定代表人。米哈游天命一份图像渲染专利申请的发明人栏里，也只有<mark>曹默渐</mark>这一个名字。</p>
 <div class="names-proof">
@@ -163,7 +189,7 @@
 <p><b>第二批　00118–01067</b><br>90 个 S5590 和 12 个 S6850 先出现，随后才是 848 个 S9867。</p><small>据 D134、D153 整理。没有编号首尾的光模块与线缆不计入此图。</small></div>
 <p>如果只看第一个和最后一个编号，中间会多算 139 个。这个例子也说明，固定资产编号首先是管理序号。在部署现场，一组交换机可以服务不同机柜，编号相邻也未必意味着两台设备接在一起。</p>
 </section>
-<section id="b300"><div class="kicker">07　/　卡型核查</div><h2>为什么把八卡 B300 放在前面？</h2>
+<section id="b300"><div class="kicker">07　/　卡型核查</div><h2>从租价和组网能认出 B300 吗？</h2>
 <p>最有用的线索来自两笔不同的生意。0005 订单 1 留下了网络设备型号和早期服务器的登记价值，0025 订单 1 留下了两组可以复算的应收金额。先分别看它们能回答什么，再判断能否指向同一款机器。</p>
 <h3>先看 0005，800G 到底接到了哪里？</h3>
 <p>回到 <a href="#D134" class="ref">D134</a> 第 8、10 行，400G 和 800G 光模块同时出现。<a href="#D153" class="ref">D153</a> 第 3 行还有一个很容易误读的乘数。型号 LS-9867-128DH 下的 0235A5NL × 1、0231AT55 × 4 和 0231AT54 × 8，依次对应交换机主机、电源和风扇。<b>这里的 8 数的是风扇。</b> 八卡的假设来自整机参考设计。</p>
@@ -193,9 +219,32 @@
 <div class="split"><div><b>0747</b><span>77 个编号</span><span>7.854 亿元</span></div><div><b>0748</b><span>51 个编号</span><span>5.202 亿元</span></div></div>
 <p>78,540 万 ÷ 77 ＝ 52,020 万 ÷ 51 ＝ <b>1,020 万元</b></p>
 <small>两笔合计 13.056 亿元，覆盖 128 个相关编号。左右宽度按 77∶51 绘制。分项来自质押清单，逐编号金额为本文推算。<a href="data/pledge-check.csv" download>下载复算表 ↓</a></small></div>
-<h3>每月 17 万元，能用来认卡吗？</h3>
-<p>要得到月均数，须假设 0025 适用<a href="https://static.cninfo.com.cn/finalpage/2026-06-02/1225344649.PDF#page=3">东阳光 B 合同公告</a>披露的 60 个月，且质押分项代表完整周期的服务费。两个条件都成立时，每个编号每月折合 <b>1,020 万 ÷ 60 ＝ 17 万元</b>。公告中的 10% 预付款逐月抵扣，无须另加。0025 与 B 的对应关系仍待核实。</p><figure class="proof "><a class="zoom" href="assets/evidence/prepay.png" aria-label="放大查看，预付款按 60 个月抵扣，此处没有写明合同号 0025。"><img loading="lazy" src="assets/evidence/prepay.png" width="1302" height="288" alt="预付款按 60 个月抵扣，此处没有写明合同号 0025。"></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-06-02/1225344649.PDF#page=3">B 合同公告 · 第 3 页</a> 预付款按 60 个月抵扣，此处没有写明合同号 0025。</figcaption></figure>
-<p><a href="https://static.nfnews.com/content/202605/30/c12481623.html?enterColumnId=44398">南都走访</a>中，八卡 B300 的市场月租曾从约 14 万涨至约 18 万元。17 万元落在两者之间，但市场询价和五年运维合同的计费条件不同。即使结果接近，也不能据此把 0025 与前面的 0005 认作同款机器。</p>
+
+<h3 id="scale8192">8,192 张卡是怎样算出来的？</h3>
+<p>两组清单提供的是 77＋51＝128 个相关编号。将 13.056 亿元按 128 个编号、60 个月平摊，得到每台每月 <strong>17 万元</strong>。这要求编号与服务器一一对应，应收分项也覆盖全部服务费。如果质押额已经扣完 10% 预付款，折回全价约为 18.89 万元。两种口径不能相加。</p>
+<p>再回到 <a href="#b-evidence">7 月初的 13.44 亿元</a>。若假设它也对应后来的 128 个编号，按 60 个月算，单台月租为 17.5 万元。这个匹配尚无初始清单确认。用半年报预收服务款反推，10.750155 亿元 ÷ 10% ÷ 13.44 亿元 ≈ 7.999。把这个结果取整，才得到“八批”。</p>
+<div class="viz audit-box" id="batch-model"><div class="kicker">情景推算　/　不代表实际交付</div>
+<div class="audit-formula"><span>128<small>每批编号</small></span>×<span id="batch-value">8<small>假设批数</small></span>×<span>8<small>假设每台卡数</small></span>＝<strong><output id="gpu-total">8,192</output><small>张 GPU</small></strong></div>
+<label for="batch-count">试着改变同规模批次的数量</label>
+<input type="range" id="batch-count" min="1" max="12" value="8">
+<div class="batch-ends"><span>1 批</span><span>12 批</span></div>
+<table><thead><tr><th>金额基准</th><th>五年合计</th><th>预付 10%</th></tr></thead><tbody>
+<tr><th>初始 13.44 亿</th><td id="early-full">107.52 亿</td><td id="early-pay">10.752 亿</td></tr>
+<tr><th>分项 13.056 亿</th><td id="late-full">104.448 亿</td><td id="late-pay">10.4448 亿</td></tr></tbody></table>
+<p id="batch-note" aria-live="polite"></p>
+<small>两行是假设同样批数时的替代方案。D029 初始登记和 D046、D060 后续分项不可相加。<a href="ys.html#relations">到关系图查看证据 ↗</a></small></div>
+<p>按八批计算，最初的试算与预收服务款差 <strong>184,496.81 元</strong>，换用后续分项却差了约 3,054 万元。八批本来就是从该余额倒推的，差额小无法独立验证批数。即使批数成立，仍需证实每台八卡、每批数量一致、0025 对应 B，以及米哈游是付款人。不能把 0005 的 1,024 个编号再拿来佐证 0025。</p>
+<h3 id="rent-test">17 万元租得到八卡 B300 吗？</h3>
+<p><a href="https://static.nfnews.com/content/202605/30/c12481623.html?enterColumnId=44398">南都 5 月 30 日的走访</a>中，八卡 B300 月租从约 14 万涨到 18 万元。17 万元与当时行情相容。到了 12 月，五年期的报价已经高得多。用不同时点的价格倒算，结果会差一倍以上。</p>
+<div class="viz audit-box"><h3>同样的 100 至 120 亿元能租多少卡？</h3>
+<label for="unit-rent">每台月租　<b id="rent-number">17</b> 万元</label>
+<input type="range" id="unit-rent" min="10" max="45" value="17" step=".01">
+<div id="rent-options"><button data-rent="11.7">11.7 万</button><button data-rent="17">17 万</button><button data-rent="17.5">17.5 万</button><button data-rent="18.89">18.89 万</button><button data-rent="35">35 万</button><button data-rent="43.5">43.5 万</button></div>
+<p id="rent-result" aria-live="polite"></p><small>预计含税金额 ÷ 60 个月 ÷ 每台月租 × 8。这里让整份合同采用同一租价，不与上面的批次模型叠加。</small></div>
+<p><a href="https://news.smm.cn/news/104058192">8 月 13 日的 H200 八卡长约</a>报 11.6 至 11.7 万元。<a href="https://news.smm.cn/news/D3AXDYDB43CCJQS3ROF5RFFMVTJCYSONKN2Z6NA">12 月 4 日的 B300 八卡五年报价</a>约 35 万元，<a href="https://news.smm.cn/news/DR4GSD7J3EZNM4UOFLZXQOHA6VW776CKLIEMJIQ">12 月 8 日另有 128 台 B300 报 43.5 万元、单台 B200 短租报 27.3 万元</a>。期限、配置、数量和交付条件不同，报价不能当成交价，也不能排除 B200、H200 或多种机型。</p>
+<h3 id="order4-test">订单 4 的 32 台能解释多少应收款？</h3>
+<figure class="proof"><a class="zoom" href="assets/evidence/d203-term.png" aria-label="放大查看 D203"><img loading="lazy" src="assets/evidence/d203-term.png" width="1312" height="300" alt="12.672 亿元对应订单 4 的 60 个月服务费，未见整单台数。"></a><figcaption><a class="ref" href="#D203">D203</a>　12.672 亿元对应订单 4 的 60 个月服务费，未见整单台数。</figcaption></figure>
+<p>若全部分给<a href="#D205" class="ref">回租清单的 32 台</a>，每台月租高达 66 万元。把分母换成 64、96、128 台，分别是 33 万、22 万、16.5 万元。64 台情景接近 12 月市场报价，但不能从价格推出又有 32 台。<a href="#D203" class="ref">D203</a> 的 6.08 亿元主合同金额恰是 <a href="#D202" class="ref">D202</a> 租赁财产价值 3.04 亿元的两倍，两项含义不同，仍缺订单 4 全部设备的验收清单。</p>
 <div class="note"><b>换一次登记，月均数就变了。</b><p>以 0005 订单 1 为例，固定采用最后统计到的 1,024 个编号和<a href="https://static.cninfo.com.cn/finalpage/2026-05-06/1225277440.PDF#page=3">A 框架的 60 个月</a>。代入 <a class="ref" href="#D003">D003</a> 的 80.4864 亿元，每月是 13.1 万元。代入 <a class="ref" href="#D107">D107</a> 的 98.304 亿元，结果变为 16 万元。早期质押是否覆盖全部编号也未知。这一对照说明月均数对所选登记非常敏感。</p></div>
 <h3>什么证据可以把三款卡分开？</h3>
 <p>浦银 <a class="ref" href="#D148">D148</a>、<a class="ref" href="#D158">D158</a>、<a class="ref" href="#D162">D162</a>、<a class="ref" href="#D164">D164</a>、<a class="ref" href="#D168">D168</a>、<a class="ref" href="#D174">D174</a> 的设备识别码都留下 <code>*****D000*****</code>，依次出现 112、72、72、120、88、64 次，合计 528 次。它跨越了多个采购号，可能只是统一遮挡格式，无法指认整机厂商。</p>
@@ -251,5 +300,5 @@
 </article></div>
 </main><footer><span>算力档案　/　2026.12.26</span><a href="#top">回到顶部 ↑</a></footer>
 <dialog id="viewer" aria-label="原件大图"><form method="dialog"><button type="button" id="scale">原始大小</button><button aria-label="关闭大图">关闭 ×</button></form><div class="pan"><img alt=""></div><p></p></dialog>
-<script src="data/grids.js"></script><script src="data/previews.js"></script><script src="data/registry.js"></script><script src="main.js?v=5"></script>
+<script src="data/grids.js?v=2"></script><script src="data/previews.js"></script><script src="data/registry.js"></script><script src="main.js?v=5"></script><script src="data/fit.js?v=1"></script><script src="audit.js?v=1"></script>
 </body></html>

@@ -5,7 +5,7 @@ O=Path(__file__).resolve().parents[1]/'data'
 samples=[Z1[:,17:],R[:2,10:15],V[:,:4]]
 def cell(raw,models):
  return {'raw':raw.tolist(),'models':[v.round(5).tolist() for v in models]}
-pools=[compare(T[:5]+alt+T[7:])[0] for alt in ('天命','影铁','璃月')]
+pools=[compare(T[:5]+alt+T[7:])[0] for alt in ('天命','影铁','璃月','秘法')]
 grids=[cell(v,t) for v,t in zip(samples,zip(*pools))]
 extra=[]
 for g,x,y,w,h,X,Y,ad,sz,k in [

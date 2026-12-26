@@ -97,3 +97,10 @@
 .r-map .r-node span{font-variant-numeric:tabular-nums}
 @media print{.r-map{height:970px}}
 @container(max-width:360px){.r-edge[data-edge=f5-kh]{font-size:10px;letter-spacing:-.05em}.r-edge.order{font-size:11px}}
+
+.r-inspect{display:flex;gap:6px 9px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:10px 18px;font-size:13px}
+.r-inspect span{margin-right:6px;color:var(--dim)}
+.r-inspect button{padding:5px 9px;font-size:13px}
+.r-map [data-node=estimate]{border-style:dashed;border-width:1.5px}
+.r-read{display:inline-block;margin-top:13px;font-size:14px}
+@media(max-width:560px){.r-inspect{padding:9px;gap:6px}.r-inspect button{padding:6px;font-size:12px}}
