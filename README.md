@@ -6,6 +6,12 @@
 
 本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北鲲和与湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
 
+## 本次增补
+
+- [毛杰与香港昌能](https://be4e5dc9-ai.github.io/compute-contracts/ys.html#history) 对照两份 2014 年公告、两份港交所文件与东阳光 2025 年报。历史董事职务有据可查。BVI 名称拼写存在差异，当前持股、YS 合同主体和进口人仍待核对。
+- [八卡 B300 的依据](https://be4e5dc9-ai.github.io/compute-contracts/#b300) 分别检查 0005 组网及价格线索、0025 两笔应收金额。每月 17 万元是附条件的摊算值，无法单独确定卡型。
+- [四张苏银原始清单节选](https://be4e5dc9-ai.github.io/compute-contracts/#liquid) 按 0747、0748 配对，保留原有遮挡。点击图注中的 D 编号可查询原件文件名与 SHA-256。
+
 ## 阅读与重算
 
 正文的[设备查询](https://be4e5dc9-ai.github.io/compute-contracts/#fleet)可按资产号或融资机构核对 21 批设备，点击 D 编号可查附件在 141 份原件中的位置。专题提供境内企业与香港同址档案的筛选功能。
@@ -20,6 +26,8 @@ python method/check.py
 
 | 文件 | 核查内容 |
 | --- | --- |
+| [pledge-check.csv](data/pledge-check.csv) | 应收款质押分项、剔除金额、编号数及假设 60 个月的敏感性检验 |
+| [hk-filings.csv](data/hk-filings.csv) | 11 份香港档案的索引、核对目的和第三方目录链接，未调阅收费原件 |
 | [ys.csv](data/ys.csv) | 兴业 YS 登记复算与附件指纹 |
 | [hk.csv](data/hk.csv) | 19 家香港同址样本的档案索引 |
 | [screen.csv](data/screen.csv) 与 [scope.csv](data/scope.csv) | 境内筛查样本与经营范围逐项对照 |

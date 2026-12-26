@@ -31,4 +31,23 @@ def score(a,b):return round(math.sqrt(sum((i-j)**2 for i,j in zip(flat(a),flat(b
 out=[[score(cell['raw'],g) for g in cell['models']] for cell in arr[0]]
 assert out==[[14.36,31.56,32.86],[3.62,10.33,11.54],[2.76,20.12,22.85]]
 print('Rows D033, D205, D207. Columns Tianming, Yingtie, Liyue.',out)
+# Use the pledge amount, not the separate equipment valuation. D046 splits
+# D016 into 0024 and 0025. Count only the YZS10xxx range in the latter.
+pledges={r[0]:Decimal(r[5]) for r in l if r[4]=='质押财产价值'}
+checks=read('pledge-check')
+assert [r[0] for r in checks]==['D016','D030','D107','D003']
+def span(r):
+ return int(r[7][3:])-int(r[6][3:])+1
+for row,count,exclude in zip(checks,[span(s[18]),span(s[19]),1024,1024],[111000000,0,0,0]):
+ gross=pledges[row[0]]
+ net=gross-exclude
+ assert list(map(Decimal,row[2:]))==[gross,exclude,net,count,net/count,net/count/60]
+assert [int(r[-1]) for r in checks]==[170000,170000,160000,131000]
+assert sum(int(r[4]) for r in checks[:2])==1305600000
+assert [sum(int(r[8]) for r in s[:10] if Decimal(r[10])==v) for v in (580,600,680)]==[256,184,472]
+assert span(s[18])+span(s[19])+sum(int(r[8]) for r in s[12:14])==312
+assert sum(int(r[8]) for r in s[14:16])==192
+assert sum(int(r[8]) for r in s[12:18])==528
+assert len(set(r[4] for r in read('hk-filings')))==11
+print('Conditional monthly amounts in CNY per asset ID:',[r[-1] for r in checks])
 print('All internal checks passed. They do not establish real-world identities.')
