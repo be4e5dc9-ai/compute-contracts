@@ -270,3 +270,4 @@ article p code{display:inline-block;max-width:100%;vertical-align:baseline}
 .picker button{font-size:13px}
 }
 @media print{.picker{display:none}.evidence-set [hidden]{display:block!important}.names-proof>div{break-inside:avoid}}
+\n@media(max-width:360px){.menu .source-menu{display:none}}\n
