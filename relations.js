@@ -217,6 +217,11 @@ nodes.estimate.refs.push('206-clause','term');
 const pxLine=edges.find(e=>e.id==='f25-px');
 pxLine.note+=' 浦银另有相同 PX 号，不能据此并入基石的 32 台。';
 pxLine.refs.push('174-2','206-end');
+for(const [id,file,label,source] of [
+ ['stamp2','stamp2','D406 · 五号章名局部','D406'],['stamp3','stamp3','D345 · 二号章名局部','D345'],
+ ['book','footer','D148 · 母公司台账声明','D148'],['p1','113','D113 · 112 台','D113'],['p2','118','D118 · 72 台','D118'],['p3','121','D121 · 72 台','D121'],['mask','114','D114 · 未列下游合同号','D114']
+])documents[id]=cite('review/'+file,label,'index.html#'+source);
+documents.idc=cite('review/dec','股东会材料第 6 页 · 已签 IDC 合同',cn+'2026-12-02/1225701484.PDF#page=6');
 if(finance){
  root.classList.add('finance');
  root.querySelector('#r-title').textContent='两份合同，三条融资线';
@@ -255,6 +260,17 @@ if(finance){
  fact('f25','o4','附件 4','从 0025 追至采购订单 4','D205 下游栏的合同号和续页 D206 合读，核对补充协议（伍）。',['lot205','customer','206-clause','term']);
  fact('o4','js32','清单','可点数的 32 台','D206 写明回租范围，末行资产号 YZS30032，合计 32 台。',['lot205','206-clause','206-end']);
  edge('js32','n64','拟合','guess','32 台可能只是整单的一部分','对 990 个整数模拟，64 的误差最低。月租另测五种设置，三种偏向 33，另两种偏向 57。仍缺完整订单或验收单。',['206-clause','206-end','term','207-price']);
+ nodes.same.refs.unshift('book','stamp3','stamp2');
+ nodes.same.note+=' 首 112 行批均相同，登记仅差一天。后 416 行批均不同，按编号切分共 13 段。';
+ node('idc',0,5,'庆阳秦阳','IDC 托管','三份已签 IDC 合同','母公司、二号和五号分别签约，上限为 2 亿元、3,960 万元、500 万元。新拟签的 7 亿元另列。',['idc']);
+ node('seal',1,5,'母公司章名','清单局部','设备清单上的母公司章名','二号、五号附件见云智算科技字样，浦银清单另有固定资产台账声明。章名不能确认实物同一或产权，未验印。',['stamp2','stamp3','book']);
+ fact('two','idc','托管','二号与庆阳秦阳','已签 IDC 合同上限 3,960 万元。未披露逐台序列号。',['idc','318']);
+ fact('five','idc','托管','五号与庆阳秦阳','已签 IDC 合同上限 500 万元。两份上限之比 7.92 接近行数之比 8，不能据此反推台数。',['idc','406']);
+ fact('five','seal','章名','五号附件上的章名','D406 的“云智算科技”字样也见于二号 D345，和浦银台账声明可对读。',['stamp2','stamp3','book']);
+ const joint=edges.find(e=>e.id==='two-five');
+ joint.refs.push('stamp3','stamp2');joint.note+=' 两份清单还出现母公司章名。';
+ edge('py','f25','分单？','guess','0025 订单 2、3 各 128 台？','浦银前三批 112＋72＋72＝256。平分需要把第二批拆成 16 和 56。63 种整批组合都凑不出 128，浦银也没有明列下游合同号。',['p1','p2','p3','mask','anchor']);
+ root.querySelector('.r-inspect').insertAdjacentHTML('beforeend','<button data-trace="py">订单 2、3？</button><button data-trace="idc">IDC 合同</button>');
 }
 const hypothesis=finance?'n64':'estimate';
 const mk=(tag,cls,txt)=>{
@@ -308,6 +324,11 @@ function evidence(item) {
  if(!finance&&['buyer','a','b','f5','f25','estimate','px','f25-px'].includes(item.id))details.append(link('查看订单与融资图 ↗','ys.html?view=finance#relations','r-read'));
  for(const [anchor,[text,...ids]] of Object.entries(readings)){
   if(ids.includes(item.id))details.append(link(text+' ↗','index.html#'+anchor,'r-read'));
+ }
+ if(finance){
+  const orders=['py','f25','py-f25'].includes(item.id);
+  const locations=['seal','idc','two-idc','five-idc','five-seal','two','five','two-five'].includes(item.id);
+  details.append(link(orders?'核对两单各 128 台的假设 ↗':locations?'核对章名与托管合同 ↗':'查 13 段编号对照 ↗','review.html#'+(orders?'orders':locations?'pair':'ranges'),'r-read'));
  }
  const sources=mk('div','r-docs');
  function directory(){
@@ -393,7 +414,7 @@ function arrange(){
  const bw=nodes.buyer.button.offsetWidth,bh=nodes.buyer.button.offsetHeight;
  const left=bw/2+(w<480?6:20),right=finance?w-left:w-bw/2-(w<480?26:39),top=bh/2+(finance&&w<450?29:20);
  for(const n of Object.values(nodes)){
-  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/(finance?4:10);
+  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/(finance?5:10);
   place(n.button,n.cx,n.cy);
  }
  for(const e of edges){

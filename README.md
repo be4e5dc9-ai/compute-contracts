@@ -14,6 +14,8 @@
 
 ## 新增融资对照
 
+[528 个重号专项核查](https://be4e5dc9-ai.github.io/compute-contracts/review.html) 对照 15 批、13 个交叉区间、章名与 IDC 合同。0025 订单 2 和 3 各 128 台仍为条件推算。
+
 - [订单与融资图](https://be4e5dc9-ai.github.io/compute-contracts/ys.html?view=finance#relations) 可点选连线查看原件，隐藏推测后保留已登记的 32 台。
 - [0025 订单 4](https://be4e5dc9-ai.github.io/compute-contracts/#order4-test) 的 64 台为拟合候选。公开[计算程序及所有候选分数](method/order4)，没有据此确认月价、卡型或客户。
 - [Y037 的三份质押](https://be4e5dc9-ai.github.io/compute-contracts/#xin-chain) 用[29 份相关登记](data/registrations.csv)和[九批租赁](data/leases.csv)对应二号、五号和东莞的回款关系。下游涉及 A 公司 0005 订单 2。

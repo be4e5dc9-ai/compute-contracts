@@ -37,3 +37,6 @@
  .f-cells{gap:3%;font-size:12px}
 }
 @media print{.f-more>*,.f-more:not([open])>*{display:block}}
+
+.finance .r-map{height:760px}
+@media(max-width:600px){.finance .r-map{height:710px}}
