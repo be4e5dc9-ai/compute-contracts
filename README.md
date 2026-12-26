@@ -1,6 +1,8 @@
 # 东阳光的算力卖给了谁？
 
-[阅读调查博客](https://be4e5dc9-ai.github.io/compute-contracts/) · [提交勘误](https://github.com/be4e5dc9-ai/compute-contracts/issues)
+> **本博客仍在持续完善中，请勿将当前内容视为最终结论。**
+
+[更新专题](ys.html) · [阅读调查博客](https://be4e5dc9-ai.github.io/compute-contracts/) · [提交勘误](https://github.com/be4e5dc9-ai/compute-contracts/issues)
 
 本文按 2026 年 12 月 23 日以前的登记材料，核对东莞东阳光云智算的合同、设备和融资关系。上海米哈游天命、湖北浦象以及 HGX B300 分别为待核验的客户、供应商、平台候选。没有确认实际进口方。请保留这些限定条件。
 
