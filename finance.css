@@ -40,3 +40,8 @@
 
 .finance .r-map{height:760px}
 @media(max-width:600px){.finance .r-map{height:710px}}
+
+.cooling .r-map,.cooling .r-panel{height:660px}
+.cooling .r-node:is([data-node=cards],[data-node=cost]){border-style:dashed}
+.cooling .r-edge{font-size:12px;padding:3px}
+@media(max-width:600px){.cooling .r-map{height:590px}.cooling .r-edge{font-size:11px}}

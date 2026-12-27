@@ -46,7 +46,7 @@ function findDocs(){
     const key=src.split('/').pop().split('.')[0];
     const labels={
      anchor:'A 公司与 0005 订单 2',first:'0005 订单 1',bridge:'组网与服务器的融资合同',
-     liquid:'0025 液冷订单 1',entrust:'委托购买协议编号',purchase:'0701 采购合同号',
+     rent:'0748 租期与租金总额',liquid:'0025 液冷订单 1',entrust:'委托购买协议编号',purchase:'0701 采购合同号',
      debtor:'应收账款债务人栏',network:'首批组网清单',switch:'交换机及配件',
      order:'订单 4 与补充协议',order4:'订单 4 与 32 台设备',customer:'下游客户采购合同',
      agreement:'框架补充协议',pledge:'基础合同与债务人',fleet64:'64 台及采购编号',

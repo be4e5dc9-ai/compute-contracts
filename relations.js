@@ -196,7 +196,8 @@ edge('blue','kun','100%','stake','蓝矩阵创投 → 湖北鲲和','水滴点�
 edge('cloud','pu','100%','stake','香港云算科技 → 湖北浦象','第三方股东页列 100%。香港公司晚于浦象成立，比例仅按后期页面展示，设立时股东待查。',['pu','cloud']);
 edge('kun','kh','候选','guess','KH 可能是湖北鲲和吗？','D143 的采购号有 KH，日期与公司成立时间相容，供应商栏被遮挡。公司全称、发票和验收序列号仍缺直接对应。',['kh','kun']);
 edge('pu','px','候选','guess','PX 可能是湖北浦象吗？','D205 出现 YZS-PX-20261012，供应商一栏的字形拟合支持浦象这一候选。原件没有露出完整名称，尚不能确认交易。',['px','pu']);
-const finance=new URLSearchParams(location.search).get('view')==='finance';
+const view=new URLSearchParams(location.search).get('view');
+const finance=view==='finance',cooling=view==='cooling',compact=finance||cooling;
 for(const [name,caption] of Object.entries({
  '129-1':'东莞质押与 A 公司订单 2','129-2':'质押续页','401-1':'五号承租 Y037','401-name':'承租人全称','402-1':'五号 M-08','316-1':'二号 M-07',
  '303-1':'二号变更登记','303-2':'二号内部合同','112-1':'东莞变更登记','403-1':'五号追加质押',
@@ -272,7 +273,67 @@ if(finance){
  edge('py','f25','分单？','guess','0025 订单 2、3 各 128 台？','浦银前三批 112＋72＋72＝256。平分需要把第二批拆成 16 和 56。63 种整批组合都凑不出 128，浦银也没有明列下游合同号。',['p1','p2','p3','mask','anchor']);
  root.querySelector('.r-inspect').insertAdjacentHTML('beforeend','<button data-trace="py">订单 2、3？</button><button data-trace="idc">IDC 合同</button>');
 }
-const hypothesis=finance?'n64':'estimate';
+if(cooling){
+ root.classList.add('finance','cooling');
+ root.querySelector('#r-title').textContent='庆阳的液冷项目，能连到 0025 吗？';
+ root.querySelector('.r-intro').textContent='上方是两份合同和一个已启动的项目，下方是两批设备。点实线核对原件，点虚线查看还缺什么证据。';
+ const tabs=root.querySelectorAll('.f-nav a');
+ tabs[0].removeAttribute('aria-current');tabs[2].setAttribute('aria-current','page');
+ root.querySelector('.r-key').innerHTML='<span><i></i>原件记录</span><span><i class="r-dash"></i>待证关系或计算假设</span>';
+ root.querySelector('.r-inspect').innerHTML='<span>追踪线索</span><button data-trace="seller">8,670 万元</button><button data-trace="site">120 kW</button><button data-trace="lease">融资租金</button><button data-trace="lot">庆阳 32 台</button><button data-trace="cards">卡数复算</button>';
+ root.querySelector('.r-foot span').innerHTML='拟采购不代表已验收。两份合同尚未通过机柜号对应。<a href="cooling.html">阅读庆阳液冷专题 ↗</a>';
+ for(const id of Object.keys(nodes))delete nodes[id];
+ edges.length=0;
+ const reply='https://pdf.dfcfw.com/pdf/H2_AN202609221829761563_1.pdf#page=';
+ const deal=cn+'2026-12-19/1225735372.PDF#page=';
+ for(const [file,label,url] of [
+  ['project.png','问询回复 · 第 186 页',reply+'186'],
+  ['capacity.png','问询回复 · 第 8 页',reply+'8'],
+  ['offer.png','拟采购上限 · 第 5 页',deal+'5'],
+  ['scope.png','自产与外协 · 第 6 页',deal+'6'],
+  ['price.png','天健专项核查 · 第 105 页','https://pdf.dfcfw.com/pdf/H2_AN202609221829761575_1.pdf#page=105'],
+  ['hgx.png','超微 HGX B300 · 第 4 页','https://www.supermicro.com/manuals/brochure/brochure_NVIDIA-Blackwell-Solutions.pdf#page=4'],
+  ['idc.png','秦阳 IDC 公告 · 第 3 页',cn+'2026-06-25/1225385828.PDF#page=3'],
+  ['rent.jpg','D026 · 租金与期限','index.html#D026'],
+  ['pledge.jpg','D030 · 质押金额','index.html#D030'],
+  ['order.jpg','D030 · 订单 1 续页','index.html#D030'],
+  ['location.jpg','D202 · 回租地点','index.html#D202'],
+  ['term.jpg','D203 · 60 个月服务费','index.html#D203']
+ ]) documents['c'+file.split('.')[0]]={image:'assets/cooling/'+file,label,url};
+ documents.cend=cite('finance/D206-end','D206 · 数量合计及编号末行','index.html#D206');
+ const one=['syLease','syPledge','sy48','pay48'],four=['lot205','fourth','cend','cterm'],rent=['crent','cpledge','corder','sy48'];
+ node('qh',0,0,'庆阳秦淮','采购方','庆阳秦淮数据科技有限公司','拟采购液冷设备及配套服务。公告没有列出对应机柜或算力客户。',['coffer','cscope']);
+ node('seller',1,0,'东阳光液冷','拟供货方','广东东阳光液冷科技有限公司','三份合同合计上限 4.46 亿元。庆阳一份上限 8,670 万元，涵盖设备和配套服务。',['coffer','cscope']);
+ node('cdu',2,0,'2 MW CDU','产品能力','有产品，庆阳用的是哪一款？','供应商披露 2 MW 产品，采购公告未明确站点选型、数量和备用比例。',['ccapacity','cscope']);
+ node('site',0,1,'庆阳液冷','120 kW 以上','项目启动到哪一步？','问询回复把 32 kW 风冷写为已部署，120 kW 以上液冷写为已启动。尚缺验收文件。',['cproject']);
+ node('qy',1,1,'庆阳秦阳','机柜包电','庆阳秦阳信息科技有限公司','为东莞云智算提供机房服务。合同未披露 0025 所在楼栋或机柜。',['cidc']);
+ node('buyer',2,1,'东莞云智算','承租方','东莞东阳光云智算科技有限公司','向秦阳采购 IDC 服务，同时在回租清单中列出 0025。两份文件缺少相同的机柜编号。',['cidc','lot205']);
+ node('hgx',0,2,'HGX B300','配置示例','八台八卡服务器也能组成液冷柜','超微公开方案每柜 64 张卡，支持 800G。这里只用它检验识别方法，未发现这款机器的交付记录。',['chgx']);
+ node('f25',1,2,'0025','液冷采购','HT-20260601-0025','苏银的质押文件列出订单 1，基石的回租清单续页指向订单 4。',['cpledge','corder',...four]);
+ node('o4',2,2,'订单 4','12.672 亿','应收款覆盖 60 个月','整单月费折合 2,112 万元。回租部分是否覆盖整单仍不清楚。',four);
+ node('price',0,3,'历史包电价','约 879 元','秦淮跨项目均价','2024 年每千瓦每月 890.41 元，按后续两期变动率折至约 879.05 元，不含税。未取得庆阳单价。',['cprice']);
+ node('o1',1,3,'订单 1','128 个号','两个批次分别有 77、51 个编号','两组每个号均对应 1,020 万元应收。按 60 个月折算，每月 17 万元。',one);
+ node('lot',2,3,'庆阳 32 台','基石回租','32 台能从清单逐号核对','编号为 YZS30001 至 30032。64 台来自拟合，128 台来自同价检验。',['clocation',...four]);
+ node('cost',0,4,'整柜测算','120 kW','如果按 120 kW 足额计费','参考价下月费 10.55 万元。只有核实当地单价、计费方式和承担方，才能算出实际支出。',['cprice','cidc','cproject']);
+ node('lease',1,4,'苏银 0748','七年租金','每号月均融资租金约 11.43 万元','按租金总额 489,671,840 元、84 个月和 51 个号分摊。若月收 17 万元，剩余约 5.57 万元。',rent);
+ node('cards',2,4,'卡数推算','非验收数','每号八卡能推到多少张？','128 与 32 两批按八卡折合 1,280 张。订单 4 若有 64 台，则两批合计 1,536 张。两种台数互斥。',[...one,...four,'chgx']);
+ edge('qh','seller','拟采购','record','拟采购上限 8,670 万元','买方为庆阳秦淮，产品和服务以正式合同为准。',['coffer','cscope']);
+ edge('seller','cdu','产品','record','产品线包括 2 MW CDU','问询回复给出产品能力，合同履约安排给出拟自产范围。',['ccapacity','cscope']);
+ edge('qh','site','同项目？','guess','项目和拟供货范围是否一致？','一份资料写庆阳项目，另一份写庆阳买方。尚未找到共同工程编号。',['coffer','cproject']);
+ edge('site','qy','同址？','guess','秦阳的托管在这个液冷项目吗？','缺少相同的楼栋、模组和柜号。',['cproject','cidc']);
+ edge('qy','buyer','包电','record','秦阳提供 IDC 服务','6 月公告给出包电月结方式，预计 12 个月合计不超过 2 亿元。',['cidc']);
+ edge('buyer','f25','合同号','trade','清单写明东莞云智算与 0025','租赁物清单的下游栏保留了合同号。',['lot205','corder']);
+ edge('site','hgx','可选？','guess','高密度液冷无法单独识别 NVL72','超微八卡机也可采用液冷。没有证据指向该站点采用此型号。',['chgx','cproject']);
+ edge('f25','o1','订单 1','trade','苏银的质押写明订单 1','前页合同号以 HT- 起头，续页能读到 0025 和订单 1。',['cpledge','corder','pay48']);
+ edge('f25','o4','订单 4','trade','基石回租清单指向订单 4','核对清单下游栏、续页和应收款的期限。',four);
+ edge('o4','lot','回租','trade','32 台列在庆阳回租清单','清单写明城市和设备编号，订单 4 的全部设备数量仍未知。',['clocation',...four]);
+ edge('o1','lease','51 个号','trade','0748 是订单 1 的一部分','核对 0748 的租赁与质押，YZS10078 至 10128 共 51 个。',rent);
+ edge('price','cost','试算','guess','历史价是否适用于庆阳？','按每号 120 kW 足额计费，每月 120 × 879.05 约为 105,486 元。该价格未在庆阳合同中披露。',['cprice','cidc']);
+ edge('cost','lease','够吗？','guess','独占一整柜，每月还差约 4.98 万元','按假设收入扣平均融资租金和历史价托管费。七年融资、五年服务，不能据此计算利润或彻底排除 NVL72。',['crent','cpledge','sy48','cprice']);
+ edge('o1','cards','× 8？','guess','128 个号按八卡折合 1,024 张','只有每号对应一台八卡机才成立。若每号是一整柜 NVL72，则为 9,216 张。',[...one,'chgx']);
+ edge('lot','cards','× 8？','guess','已登记 32 台按八卡折合 256 张','若每台均是一套 NVL72，改为 2,304 张。仍需配置单。',[...four,'chgx']);
+}
+const hypothesis=cooling?'cards':finance?'n64':'estimate';
 const mk=(tag,cls,txt)=>{
  const el=document.createElement(tag);el.className=cls||'';
  if(txt)el.textContent=txt;
@@ -299,6 +360,11 @@ if(finance)Object.assign(traces,{
  xin:['f5-ord2','ord2-xin','xin-two','xin-five','two-five'],same:['py-same','xin-same','xin-two','xin-five'],
  n64:['f25-o4','o4-js32','js32-n64']
 });
+if(cooling)Object.assign(traces,{
+ seller:['qh-seller','seller-cdu'],site:['qh-site','site-qy','qy-buyer'],
+ lease:['f25-o1','o1-lease','price-cost','cost-lease'],lot:['f25-o4','o4-lot'],
+ cards:['f25-o1','f25-o4','o4-lot','o1-cards','lot-cards']
+});
 const readings={
  'xin-chain':['核对三份质押','ord2','f5','f5-ord2','ord2-xin','xin','xin-two','xin-five','two-five','two','five'],
  overlap:['查 528 个同号','same','py','buyer-py','py-same','xin-same','xin','two','five'],
@@ -311,7 +377,7 @@ const join=(e,id)=>e.a===id||e.b===id;
 let selected=nodes.buyer;
 const shortName=n=>['int','pharma','inventor','rep'].includes(n.id)?n.label+' · '+n.sub:n.label;
 function evidence(item) {
- const label=({guess:'推测 · 待核实',address:'目录记录 · 同址',role:'公开文件 · 任职',stake:'持股记录',patent:'专利申请 · 署名',order:'上市公司公告',trade:'登记文件 · 采购与应收',match:'登记原文 · 同列代称'})[item.type]||'节点资料';
+ const label=({record:'公告及产品披露',guess:'推测 · 待核实',address:'目录记录 · 同址',role:'公开文件 · 任职',stake:'持股记录',patent:'专利申请 · 署名',order:'上市公司公告',trade:'登记文件 · 采购与应收',match:'登记原文 · 同列代称'})[item.type]||'节点资料';
  details.replaceChildren(mk('div','r-tag',label),mk('h3','',item.title),mk('p','',item.note));
  const choices=mk('div','r-choices');
  const related=item.a?[nodes[item.a],nodes[item.b]]:edges.filter(e=>join(e,item.id)&&!(noGuesses.checked&&e.type==='guess'));
@@ -321,7 +387,11 @@ function evidence(item) {
   choices.append(next);
  }
  details.append(choices);
- if(!finance&&['buyer','a','b','f5','f25','estimate','px','f25-px'].includes(item.id))details.append(link('查看订单与融资图 ↗','ys.html?view=finance#relations','r-read'));
+ if(cooling){
+  const section=['o1','lease','price','cost','o1-lease','price-cost','cost-lease','f25-o1'].includes(item.id)?'rent':item.id.includes('cards')?'cards':['lot','o4','o4-lot','f25-o4'].includes(item.id)?'four':item.id.includes('hgx')?'rack':['buyer','qy','site','site-qy','qy-buyer','buyer-f25','f25'].includes(item.id)?'site':'plant';
+  details.append(link('阅读专题与计算过程 ↗','cooling.html#'+section,'r-read'));
+ }else if(['buyer','f25','idc','js32','n64','units','estimate','o4'].includes(item.id))details.append(link('查看庆阳液冷图 ↗','ys.html?view=cooling#relations','r-read'));
+ if(!compact&&['buyer','a','b','f5','f25','estimate','px','f25-px'].includes(item.id))details.append(link('查看订单与融资图 ↗','ys.html?view=finance#relations','r-read'));
  for(const [anchor,[text,...ids]] of Object.entries(readings)){
   if(ids.includes(item.id))details.append(link(text+' ↗','index.html#'+anchor,'r-read'));
  }
@@ -372,8 +442,12 @@ function update(){
   it.button.setAttribute('aria-pressed',String(it===selected));
   if(!it.a)it.button.classList.toggle('linked',ids.includes(it.id));
  }
- if(!finance)nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
+ if(!compact)nodes.mihoyo.button.lastChild.textContent=noGuesses.checked?'专利申请人':'客户候选';
  nodes[hypothesis].button.hidden=noGuesses.checked;
+ if(cooling){
+  nodes.cost.button.hidden=noGuesses.checked;
+  root.querySelector('#r-pick option[value="cost"]').disabled=noGuesses.checked;
+ }
  root.querySelector('[data-trace='+hypothesis+']').hidden=noGuesses.checked;
  root.querySelector('#r-pick option[value="'+hypothesis+'"]').disabled=noGuesses.checked;
  evidence(selected);
@@ -412,9 +486,9 @@ function arrange(){
  const w=map.clientWidth,h=map.clientHeight;
  if(!w)return;
  const bw=nodes.buyer.button.offsetWidth,bh=nodes.buyer.button.offsetHeight;
- const left=bw/2+(w<480?6:20),right=finance?w-left:w-bw/2-(w<480?26:39),top=bh/2+(finance&&w<450?29:20);
+ const left=bw/2+(w<480?6:20),right=compact?w-left:w-bw/2-(w<480?26:39),top=bh/2+(compact&&w<450?29:20);
  for(const n of Object.values(nodes)){
-  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/(finance?5:10);
+  n.cx=[left,(left+right)/2,right][n.x];n.cy=top+(h-2*top)*n.y/(cooling?4:finance?5:10);
   place(n.button,n.cx,n.cy);
  }
  for(const e of edges){
@@ -428,11 +502,12 @@ function arrange(){
    x=rail;y=b.cy+(a.cy-b.cy)*.34;
   }else if(dy===0){
    d='M '+(a.cx+dx*bw/2)+' '+y+' H '+(b.cx-dx*(bw/2+tip));
-   if(!finance||w>=450)y-=17;
+   if(cooling&&w<450)y+=(e.id==='f25-o4'?1:-1)*(bh/2+12);
+   else if(!compact||w>=450)y-=17;
    else if(e.type==='order')y-=43;
   }else if(dx===0){
-   if(!finance&&e.id==='b-f25')y+=(b.cy-a.cy)*.23;
-   if(!finance&&(e.id==='a-f5'||e.id==='b-f25'))x+=e.id==='a-f5'?-bw*.24:bw*.24;
+   if(!compact&&e.id==='b-f25')y+=(b.cy-a.cy)*.23;
+   if(!compact&&(e.id==='a-f5'||e.id==='b-f25'))x+=e.id==='a-f5'?-bw*.24:bw*.24;
    d='M '+x+' '+(a.cy+dy*bh/2)+' V '+(b.cy-dy*(bh/2+tip));
   }else{
    const start=a.cx+dx*bw*.27,end=b.cx-dx*bw*.27;
@@ -451,7 +526,7 @@ function mount(){
 small.addEventListener('change',mount);
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 noGuesses.onchange=()=>{
- if(noGuesses.checked&&(selected.type==='guess'||selected===nodes[hypothesis]))selected=nodes.buyer;
+ if(noGuesses.checked&&(selected.type==='guess'||selected===nodes[hypothesis]||(cooling&&selected===nodes.cost)))selected=nodes.buyer;
  arrange();update();
 };
 root.querySelector('#r-pick').onchange=e=>{

@@ -78,7 +78,8 @@ const previews = {
   "assets/evidence/purchase.png"
  ],
  "D026": [
-  "assets/evidence/value-026.png"
+  "assets/evidence/value-026.png",
+  "assets/cooling/rent.jpg"
  ],
  "D027": [
   "assets/evidence/value-027.png"

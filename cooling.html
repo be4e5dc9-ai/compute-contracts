@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>一台服务器，还是一整柜？庆阳液冷与 0025 的卡数复算｜算力档案</title>
+<meta name="description" content="从秦淮数据庆阳 120 kW 液冷项目和 8,670 万元拟采购合同，追到 0025 的融资租金与订单 4 的 32 台设备。用原件和交互模型检验 NVL72 整柜假设。">
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="reader.css?v=1"><link rel="stylesheet" href="cooling.css?v=1"><link rel="icon" href="assets/mark.svg"></head>
+<body id="top"><div id="progress"></div><header><a class="brand" href="index.html"><img src="assets/mark.svg" width="30" height="30" alt="">算力档案</a>
+<div class="menu"><a href="index.html">调查正文</a><a aria-current="page" href="cooling.html">庆阳液冷</a><a href="ys.html?view=cooling#relations">关系图</a><a class="git" href="https://github.com/be4e5dc9-ai/compute-contracts">GitHub ↗</a></div></header>
+<main><div class="cold-head">
+<div><div class="overline"><span></span>庆阳液冷专题<i></i><time>2026.12.28</time></div>
+<h1>清单上的一台，<br>会是一整柜吗？</h1>
+<p>同样是 128 个资产编号，按八卡服务器算有 1,024 张卡，按 NVL72 整柜算有 9,216 张。要分清这九倍的差距，先看每个月的租金够不够付机房账单。</p>
+<div class="action"><a class="go" href="#cards">复算卡数 ↓</a><a class="more" href="ys.html?view=cooling#relations">查看关系图 ↗</a></div></div>
+<div class="shelves" role="img" aria-label="每号八张卡与每号七十二张卡的条件对照。方格代表 GPU 数量，不代表机柜内部排布。"><div><div class="shelf-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>8 张</b><small>一台八卡机</small></div><div><div class="shelf-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>72 张</b><small>一套 NVL72</small></div><small>每格代表一张卡　 /　数量示意</small></div></div>
+<div class="notice"><span class="status"><i></i>持续更新</span><span>请勿将当前内容视为最终结论。设备型号和客户身份仍待核验。</span></div>
+<div class="layout"><aside><nav aria-label="阅读目录"><b>阅读目录</b><a href="#site"><span>01</span>庆阳的两家公司</a><a href="#plant"><span>02</span>液冷设备清单</a><a href="#rack"><span>03</span>两种机柜</a><a href="#rent"><span>04</span>整柜的月账单</a><a href="#four"><span>05</span>订单 4 的数量</a><a href="#cards"><span>06</span>卡数计算器</a><a href="#check"><span>07</span>怎样验证</a></nav></aside>
+<article id="overview"><div class="lead"><div class="kicker">本轮判断</div>
+<h2>订单 1 按八卡机估算更合理，订单 4 先单独算</h2>
+<p>订单 1 的一组融资文件里，每个编号每月对应 17 万元应收。按七年平均摊还租金后，还剩约 5.57 万元。若每号独占一个按 120 kW 足额计费的机柜，按秦淮的历史均价，光托管就约需 10.55 万元。</p>
+<p>这笔账让整柜解释遇到了困难。它不能确定 GPU 型号，也不能把订单 1 的条件直接套给另一批设备。能明确落到庆阳的是订单 4 的 32 台回租设备。</p></div>
+<section id="site"><div class="kicker">01　/　机房</div><h2>一字之差，分开两份合同</h2>
+<p>6 月的公告中，东莞东阳光云智算科技有限公司向<strong>庆阳秦阳信息科技有限公司</strong>购买机柜包电服务。费用按月结算，预计 12 个月合计不超过 2 亿元。这份披露给出了付费方式，没有把费用分配给合同 HT-20260601-0025。</p>
+<figure class="guided"><div class="cue"><b>图 1</b>先看乙方“庆阳秦阳”，再看下方“机柜包电”和 12 个月上限。</div><a class="zoom" href="assets/cooling/idc.png"><span class="frame"><img alt="先看乙方“庆阳秦阳”，再看下方“机柜包电”和 12 个月上限。" width="1452" height="819" loading="lazy" src="assets/cooling/idc.png"></span></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-06-25/1225385828.PDF#page=3">6 月 25 日 IDC 公告 · 第 3 页 ↗</a>　点击图片放大</figcaption></figure>
+<p>9 月，秦淮数据相关的重组问询回复里出现了关键的两行。庆阳的 32 kW 高密度风冷方案已经部署，120 kW 以上液冷项目则已启动。后一个项目没有给出上架数量，也没有写入 0025。</p>
+<figure class="guided"><div class="cue"><b>图 2</b>对照第二行的“已部署”和“启动”，两者指向不同项目进度。</div><a class="zoom" href="assets/cooling/project.png"><span class="frame"><img alt="对照第二行的“已部署”和“启动”，两者指向不同项目进度。" width="1452" height="228" loading="lazy" src="assets/cooling/project.png"></span></a><figcaption><a href="https://pdf.dfcfw.com/pdf/H2_AN202609221829761563_1.pdf#page=186">东阳光重组问询回复 · PDF 第 186 页 ↗</a>　点击图片放大</figcaption></figure>
+<p>12 月拟采购液冷系统的买方叫<strong>庆阳秦淮数据科技有限公司</strong>。名字只差一个字，法人主体却不同。还需要机房交接单或分柜记录，才能把云智算租的机柜与这批液冷设备连起来。</p>
+<a class="cold-link" href="ys.html?view=cooling#relations">在关系图里对照秦阳、秦淮与 0025 的原件 ↗</a></section>
+<section id="plant"><div class="kicker">02　/　设备</div><h2>8,670 万元能买到多少台 CDU？</h2>
+<p>临 2026-147 修订公告写明，广东东阳光液冷科技有限公司拟向庆阳秦淮供货，预计上限为 <strong>8,670 万元</strong>。同页另列 34,600 万元和 1,330 万元，分别对应秦察科技和大同斯达屹。把三笔合计的 4.46 亿元全算到庆阳，会把采购规模放大五倍多。</p>
+<figure class="guided"><div class="cue"><b>图 3</b>第 2 项把规格和数量留给正式合同，第 3 项分列三个买方的金额。</div><a class="zoom" href="assets/cooling/offer.png"><span class="frame"><img alt="第 2 项把规格和数量留给正式合同，第 3 项分列三个买方的金额。" width="1452" height="648" loading="lazy" src="assets/cooling/offer.png"></span></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-12-19/1225735372.PDF#page=5">临 2026-147 修订公告 · 第 5 页 ↗</a>　点击图片放大</figcaption></figure>
+<p>这里的总价还包括安装、调试、培训和维保。CDU（冷却液分配单元）只是系统的一部分。公告统一介绍三份合同的分工，没有给出庆阳单独的设备表。</p>
+<figure class="guided"><div class="cue"><b>图 4</b>前半段列出自产的 CDU、管网、缓冲罐及补液清洗装置，后半段列出外协的干冷器、风墙及一次环网。</div><a class="zoom" href="assets/cooling/scope.png"><span class="frame"><img alt="前半段列出自产的 CDU、管网、缓冲罐及补液清洗装置，后半段列出外协的干冷器、风墙及一次环网。" width="1452" height="387" loading="lazy" src="assets/cooling/scope.png"></span></a><figcaption><a href="https://static.cninfo.com.cn/finalpage/2026-12-19/1225735372.PDF#page=6">临 2026-147 修订公告 · 第 6 页 ↗</a>　点击图片放大</figcaption></figure>
+<p>东阳光在<a href="https://static.cninfo.com.cn/finalpage/2025-08-15/1224487815.PDF#page=16">2025 年半年报</a>披露过 1.4 MW CDU。到 2026 年，问询回复里出现了 2 MW 产品。即使知道供应商能做多大的 CDU，也不能用总价直接算出台数。</p>
+<figure class="guided"><div class="cue"><b>图 5</b>看“产品矩阵”前的 2 MW。这里描述供应商的产品能力，未列项目交付型号。</div><a class="zoom" href="assets/cooling/capacity.png"><span class="frame"><img alt="看“产品矩阵”前的 2 MW。这里描述供应商的产品能力，未列项目交付型号。" width="1452" height="651" loading="lazy" src="assets/cooling/capacity.png"></span></a><figcaption><a href="https://pdf.dfcfw.com/pdf/H2_AN202609221829761563_1.pdf#page=8">东阳光重组问询回复 · PDF 第 8 页 ↗</a>　点击图片放大</figcaption></figure>
+<details class="archive"><summary>排查工程资料时，为什么剔除了 16 台 CDU？</summary><p><a href="https://www.ixbang.com/bid/detail/B1723E72E194BE317C9B7826AD4B9859.html">庆阳智能算力中心 1 号楼监理询比公告</a>列出 12 台 505 kW 和 4 台 569 kW CDU，合计 8.336 MW。采购方是中国电信，不能归给秦淮。</p><p><a href="https://www.bidcenter.com.cn/news-459365504-17.html">秦淮数据零碳数据中心产业基地 110 kV 变电站环评编制公示</a>的编号为 ozbrx6。电压等级无法给出 IT 负载，环评编制也不能证明液冷设备通过验收。本次未找到能对应 0025 的工程量清单、联调或竣工验收记录。</p></details></section>
+<section id="rack"><div class="kicker">03　/　硬件</div><h2>为什么液冷和 800G 都认不出卡型？</h2>
+<p><a href="https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html">NVIDIA 的 DGX GB 硬件手册</a>给出了 NVL72 的特征。18 个计算托盘，每盘 4 颗 GPU 和 2 颗 Grace CPU，另外配有 9 个 NVLink 交换托盘。整柜合计 72 颗 GPU。手册写约 120 kW，<a href="https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components">GB300 参考架构</a>给出的整柜供电需求最高达 142 kW。</p>
+<p>另一种机器也能装进液冷柜。超微的 SRS-48UDLC2-4U8N-R0 把 8 台 HGX B300 八卡服务器放进同一柜，合计 64 张卡，同样支持 800G 网络。</p>
+<figure class="guided"><div class="cue"><b>图 6</b>读 GPUs 和 Networking 两行。最后一行的 250 kW 与 1.8 MW 是可选 CDU 容量。</div><a class="zoom" href="assets/cooling/hgx.png"><span class="frame"><img alt="读 GPUs 和 Networking 两行。最后一行的 250 kW 与 1.8 MW 是可选 CDU 容量。" width="800" height="490" loading="lazy" src="assets/cooling/hgx.png"></span></a><figcaption><a href="https://www.supermicro.com/manuals/brochure/brochure_NVIDIA-Blackwell-Solutions.pdf#page=4">Supermicro Blackwell 产品手册 · 第 4 页 ↗</a>　点击图片放大</figcaption></figure>
+<p>超微这款设备提供了一个反例。哪怕证实了液冷和 800G，也还缺机器型号。何况<a href="index.html#hardware">原调查的 D134 光模块清单</a>所涉融资线索指向另一份合同 0005。</p>
+<details class="archive"><summary>假如都是 GB200 整柜，要在验收报告里找多大的冷量？</summary>
+<p>按 <a href="https://www.vertiv.com/493394/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design---rd0019.pdf#page=1">Vertiv RD0019 参考设计</a>，每 8 个 132 kW 计算柜配 10 个 12 kW 辅助柜，合计 1,176 kW。系统液侧占 76%，每组约 893.76 kW。按整组复制，得到以下比对值。</p>
+<table><thead><tr><th>计算柜</th><th>液侧负荷</th><th>2 MW 主用</th><th>1.4 MW 主用</th></tr></thead><tbody>
+<tr><td>32 柜</td><td>3.58 MW</td><td>2 台</td><td>3 台</td></tr><tr><td>64 柜</td><td>7.15 MW</td><td>4 台</td><td>6 台</td></tr><tr><td>128 柜</td><td>14.30 MW</td><td>8 台</td><td>11 台</td></tr></tbody></table>
+<p>表中按全部回路共享、标称冷量用足再向上取整，未计冗余、分区和降额。原设计采用 XDU1350，替换两档额定冷量仅供估算。庆阳实际架构和负载均未知。</p></details></section>
+
+<section id="rent"><div class="kicker">04　/　订单 1</div><h2>一台设备每月收 17 万，够租一整柜吗？</h2>
+<h3>第一步　沿同一个融资编号找收入与支出</h3>
+<p>只取苏银金租 0748 这组记录。应收质押登记 D030 写着 5.202 亿元，跨页的财产描述把它连到 0025 订单 1。租赁物清单 D056 里的服务器编号从 YZS10078 连到 10128，共 51 个。</p>
+<figure class="guided"><div class="cue"><b>图 7</b>核对 0748 和质押财产价值 520,200,000 元。底部合同号从 HT- 开始。</div><a class="zoom" href="assets/cooling/pledge.jpg"><span class="frame"><img alt="核对 0748 和质押财产价值 520,200,000 元。底部合同号从 HT- 开始。" width="1126" height="274" loading="lazy" src="assets/cooling/pledge.jpg"></span></a><figcaption><a href="index.html#D030">中登网 D030 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 8</b>接上图末行，续页出现 0025、采购订单 1 和“液冷”。</div><a class="zoom" href="assets/cooling/order.jpg"><span class="frame"><img alt="接上图末行，续页出现 0025、采购订单 1 和“液冷”。" width="1126" height="128" loading="lazy" src="assets/cooling/order.jpg"></span></a><figcaption><a href="index.html#D030">中登网 D030 · 登记索引 ↗</a>　点击图片放大</figcaption></figure>
+<p>假设这笔质押覆盖完整 60 个月服务费，5.202 亿元 ÷ 51 ÷ 60 ＝ <strong>每号每月 17 万元</strong>。另一组 0747 扣除 0024 的 1.11 亿元，余下 7.854 亿元除以 77 个号，得到相同结果。</p>
+<details class="archive"><summary>展开两份编号表和两份应收清单，复查 77 ＋ 51</summary>
+<figure class="guided"><div class="cue"><b>图 9</b>0747 取第二行的 10001 至 10077，另列的 YZS11001 不计。</div><a class="zoom" href="assets/suyin-042.png"><span class="frame"><img alt="0747 取第二行的 10001 至 10077，另列的 YZS11001 不计。" width="1501" height="686" loading="lazy" src="assets/suyin-042.png"></span></a><figcaption><a href="index.html#D042">中登网 D042 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 10</b>看两份合同的金额拆分，只取 0025 的 7.854 亿元。</div><a class="zoom" href="assets/suyin-046.png"><span class="frame"><img alt="看两份合同的金额拆分，只取 0025 的 7.854 亿元。" width="1501" height="1360" loading="lazy" src="assets/suyin-046.png"></span></a><figcaption><a href="index.html#D046">中登网 D046 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 11</b>0748 从 10078 接到 10128。单列组网设备不计入服务器台数。</div><a class="zoom" href="assets/suyin-056.png"><span class="frame"><img alt="0748 从 10078 接到 10128。单列组网设备不计入服务器台数。" width="1501" height="720" loading="lazy" src="assets/suyin-056.png"></span></a><figcaption><a href="index.html#D056">中登网 D056 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 12</b>看 0748 只列 0025 订单 1 的 5.202 亿元。</div><a class="zoom" href="assets/suyin-060.png"><span class="frame"><img alt="看 0748 只列 0025 订单 1 的 5.202 亿元。" width="1501" height="1097" loading="lazy" src="assets/suyin-060.png"></span></a><figcaption><a href="index.html#D060">中登网 D060 · 登记索引 ↗</a>　点击图片放大</figcaption></figure></details>
+<h3>第二步　扣掉七年融资租金</h3>
+<p>D026 的财产价值和租金总额相差 1,000 元。算月租用财产描述中的 489,671,840 元。将整笔租金连同配套设备一起摊到 51 个编号和 84 个月，每号每月约 114,302 元。</p>
+<figure class="guided"><div class="cue"><b>图 13</b>看租赁期限 2026 年 7 月至 2033 年 7 月。采用下方“租金总额”，不要抄上面的财产价值。</div><a class="zoom" href="assets/cooling/rent.jpg"><span class="frame"><img alt="看租赁期限 2026 年 7 月至 2033 年 7 月。采用下方“租金总额”，不要抄上面的财产价值。" width="1126" height="278" loading="lazy" src="assets/cooling/rent.jpg"></span></a><figcaption><a href="index.html#D026">中登网 D026 · 登记索引 ↗</a>　点击图片放大</figcaption></figure>
+<div class="bill"><small>每个编号 · 平均每月 · 人民币</small>
+<div>假设服务收入<b>170,000</b></div><div>减去平均融资租金<b>−114,302</b></div><div>可用于托管及其他开支<b>55,698</b></div>
+<div>按 120 kW 计算的托管费<b>−105,486</b></div><div>两项扣除后的差额<b>−49,788</b></div></div>
+<h3>第三步　查 120 kW 的机柜要花多少钱</h3>
+<p>天健披露了秦淮相关资产的包电均价。按 2024 年的 890.41 元/kW·月，依次乘以 2025 年和 2026 年前两个月的变动系数，折得约 879.05 元/kW·月。它是跨项目不含税均价，庆阳合同的实际单价未披露。</p>
+<figure class="guided"><div class="cue"><b>图 14</b>沿“包电模式”一行从右往左看。890.41 ×（1 − 0.73%）×（1 − 0.55%）≈ 879.05。</div><a class="zoom" href="assets/cooling/price.png"><span class="frame"><img alt="沿“包电模式”一行从右往左看。890.41 ×（1 − 0.73%）×（1 − 0.55%）≈ 879.05。" width="1452" height="915" loading="lazy" src="assets/cooling/price.png"></span></a><figcaption><a href="https://pdf.dfcfw.com/pdf/H2_AN202609221829761575_1.pdf#page=105">天健专项核查意见 · PDF 第 105 页 ↗</a>　点击图片放大</figcaption></figure>
+<p class="finding">如果每号独占一整柜，按 120 kW 足额计费，且云智算承担全部机房费，那么在这组假设下，每号每月差约 4.98 万元。要让这两项开支刚好被覆盖，包电价需降到约 464 元/kW·月，或按历史均价把计费功率降到约 63.4 kW。</p>
+<div class="model" id="budget"><h3>改变条件，检验整柜假设</h3>
+<label>每号计费功率 <output id="kwText">120 kW</output><input id="kw" type="range" min="8" max="160" value="120"></label>
+<label>包电价 <output id="feeText">879.05 元/kW·月</output><input id="fee" type="range" min="200" max="1300" value="879.05" step="0.05"></label>
+<label>质押额占服务费的比例<select id="share"><option value="1">100% · 全额</option><option value=".9">90% · 假设已扣预付款</option></select></label>
+<p id="left" aria-live="polite"></p><button type="button" id="reset">恢复原假设</button></div>
+<p>即使假设已经扣过一成预付款，120 kW 下的临界单价也只有约 622 元/kW·月。但融资七年、服务暂按五年，税费口径、各期租金、计费功率和电费分担都可能不同。这是承受能力测试，无法据此计算项目利润或排除所有 NVL72 配置。订单 1 的机房位置也仍待确认。</p></section>
+<section id="four"><div class="kicker">05　/　订单 4</div><h2>32 台在庆阳，为什么还要算 64 和 128 台？</h2>
+<p>基石的回租登记 D202 写明庆阳市。附件列出 YZS30001 至 30032，续页指出采购订单 4。D203 则登记了这张订单 60 个月的服务费，共 12.672 亿元。关键问题是回租清单覆盖了多少服务设备。</p>
+<figure class="guided"><div class="cue"><b>图 15</b>看财产描述里的“甘肃省庆阳市”和表头的租赁财产价值 3.04 亿元。</div><a class="zoom" href="assets/cooling/location.jpg"><span class="frame"><img alt="看财产描述里的“甘肃省庆阳市”和表头的租赁财产价值 3.04 亿元。" width="1126" height="226" loading="lazy" src="assets/cooling/location.jpg"></span></a><figcaption><a href="index.html#D202">中登网 D202 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 16</b>核对主合同 6.08 亿元、质押价值 12.672 亿元与下方的订单 4、60 个月。</div><a class="zoom" href="assets/cooling/term.jpg"><span class="frame"><img alt="核对主合同 6.08 亿元、质押价值 12.672 亿元与下方的订单 4、60 个月。" width="1126" height="380" loading="lazy" src="assets/cooling/term.jpg"></span></a><figcaption><a href="index.html#D203">中登网 D203 · 登记索引 ↗</a>　点击图片放大</figcaption></figure>
+<details class="archive"><summary>展开基石回租清单两页的关键字段，核对 0025 与 32 台</summary><figure class="guided"><div class="cue"><b>图 17</b>第一行显示庆阳、32 台和基石，表格下游栏列出 0025。</div><a class="zoom" href="assets/evidence/lot-205.jpg"><span class="frame"><img alt="第一行显示庆阳、32 台和基石，表格下游栏列出 0025。" width="1266" height="400" loading="lazy" src="assets/evidence/lot-205.jpg"></span></a><figcaption><a href="index.html#D205">中登网 D205 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 18</b>看“附件 4”后的采购订单 4 和下方明文 32 台。</div><a class="zoom" href="assets/order4.png"><span class="frame"><img alt="看“附件 4”后的采购订单 4 和下方明文 32 台。" width="320" height="339" loading="lazy" src="assets/order4.png"></span></a><figcaption><a href="index.html#D206">中登网 D206 · 登记索引 ↗</a>　点击图片放大</figcaption></figure><figure class="guided"><div class="cue"><b>图 19</b>左下角核对合计 32 台，右侧核对末号 YZS30032。</div><a class="zoom" href="assets/finance/D206-end.png"><span class="frame"><img src="assets/finance/D206-end.png" alt="基石回租清单续页末行及数量合计" loading="lazy" width="1119" height="133"></span></a><figcaption><a href="index.html#D206">中登网 D206 · 登记索引 ↗</a>　点击图片放大</figcaption></figure></details>
+<p>把整单月费 2,112 万元分别摊到三种台数，结论差得很远。</p>
+<table><thead><tr><th>假设整单</th><th>单台月费</th><th>八卡每卡/月</th><th>72 卡每卡/月</th></tr></thead><tbody>
+<tr><td>32 台</td><td>66 万</td><td>82,500 元</td><td>9,167 元</td></tr>
+<tr><td>64 台</td><td>33 万</td><td>41,250 元</td><td>4,583 元</td></tr>
+<tr><td>128 台</td><td>16.5 万</td><td>20,625 元</td><td>2,292 元</td></tr></tbody></table>
+<p><strong>32 台</strong>可以逐行数到。要把 66 万元当成单台月费，还得证明整单设备全部回租。</p>
+<p><strong>64 台</strong>来自<a href="index.html#order4-test">此前的遮挡数字拟合</a>。主合同金额也恰好是租赁财产价值的两倍，但两者口径不同。33 万元接近<a href="https://news.smm.cn/news/D3AXDYDB43CCJQS3ROF5RFFMVTJCYSONKN2Z6NA">上海有色网的八卡 B300 五年期报价</a>，该样本仅有 6 台可供，不能反推型号或补出另外 32 台。</p>
+<p><strong>128 台</strong>用来检验同价假设。16.5 万元比订单 1 的 17 万元低 2.94%。若两单定价相近，金额也能解释得通，但还缺 96 台对应的编号。</p></section>
+<section id="cards"><div class="kicker">06　/　数量</div><h2>只把有编号的两批设备放在一起</h2>
+<p>每号暂按八卡机计算，订单 1 的 128 个编号折合 1,024 张，订单 4 已登记的 32 台折合 256 张。两批合计 <strong>1,280 张</strong>。其中只有后面这批明确在庆阳。若订单 4 最终证实为 64 台，同样算法得到 <strong>1,536 张</strong>。</p>
+<div class="model" id="counting"><h3>选定两批设备的配置</h3>
+<label>订单 1 · 128 个编号<select id="first"><option value="8">八卡服务器 · 8 张</option><option value="72">NVL72 整柜 · 72 张</option><option value="4">计算托盘 · 4 张</option></select></label>
+<label>订单 4 · 数量<select id="number"><option value="32">32 台 · 清单范围</option><option value="64">64 台 · 拟合假设</option><option value="128">128 台 · 同价检验</option></select></label>
+<label>订单 4 · 配置<select id="second"><option value="8">八卡服务器 · 8 张</option><option value="72">NVL72 整柜 · 72 张</option><option value="4">计算托盘 · 4 张</option></select></label>
+<div class="total" aria-live="polite"><small id="parts"></small><strong id="total"></strong></div>
+<small>两批条件合计。订单 4 的三组数量互斥。按计算托盘计时只数托盘内 GPU，不补足整柜。</small></div>
+<p>如果订单 4 的 64 台全为 NVL72，而订单 1 按八卡机算，两批便是 5,632 张。若两批都按整柜，结果会跳到 13,824 张。这个差距说明为什么要先核实一个编号究竟对应什么。</p>
+<p>订单 2、3 没有可归属的完整清单。原先<a href="index.html#scale8192">8,192 张的推算</a>假定有八批、每批 128 台、每台八卡，现有材料仍无法确认八批。以上数字也不能当成米哈游租赁总量或客户实际验收数。</p>
+<a class="cold-link" href="data/cooling.csv" download>下载全部 27 种数量与配置组合（CSV）↓</a></section>
+<section id="check"><div class="kicker">07　/　待核验</div><h2>下一份原件要找什么？</h2>
+<p><b>第一优先是设备验收表。</b> 找到 YZS30001 或 0025-01DYG 对应的序列号、服务器型号与 GPU 数，就能区分资产编号指向整柜、托盘还是服务器。</p>
+<p><b>再找机房验收表。</b> 对照楼栋、模组、柜号和 CDU 回路，区分主用与备用，查供回水温差、流量及负载测试。仅有制冷总量还无法分给某个客户。</p>
+<p><b>最后分代。</b> 若出现 18 个四卡计算托盘、9 个 NVLink 交换托盘与 Grace CPU，再看托盘端网卡。NVIDIA 的 DGX 参考配置中，GB200 每盘配 4 个 ConnectX-7 400G 接口，GB300 为 4 个 ConnectX-8 800G 接口。最终仍以型号、物料号和验收记录为准。</p>
+<p class="footnote">资料截至 2026 年 12 月 27 日。中登网材料来自五份导出包，登记截至 12 月 23 日。D 编号沿用<a href="index.html#sources">原调查索引</a>。图中保留原件遮挡，部分图片只截取有关条款。PDF 链接使用阅读器页序。</p>
+<a class="cold-link" href="ys.html?view=cooling#relations">打开庆阳液冷关系图，逐条查看证据 ↗</a></section>
+</article></div></main><footer><a href="index.html#hardware">← 返回设备与卡型</a><a href="#top">回到顶部 ↑</a></footer><dialog aria-label="原件大图" id="viewer"><form method="dialog"><button id="scale" type="button">原始大小</button><button aria-label="关闭大图">关闭 ×</button></form><div class="pan"><img alt=""/></div><p></p></dialog><script src="main.js?v=7"></script><script src="reader.js?v=1"></script><script src="cooling.js?v=1"></script></body></html>

@@ -1,0 +1,27 @@
+.cold-head{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%;padding:62px 0}
+.cold-head h1{font-size:clamp(38px,4.5vw,66px);margin:22px 0;line-height:1.32}
+.cold-head p{max-width:29em;color:var(--dim);line-height:1.9}
+.shelves{display:grid;grid-template-columns:1fr 1fr;gap:16px 9%;padding:8%;background:#efefe9;border:1px solid var(--rule)}
+.shelves>small{grid-column:1/-1;border-top:1px solid #cdd0c8;padding-top:12px}
+.shelves b,.shelves small,.model small,.bill small{display:block}
+.shelves b{font-size:21px;margin-top:12px}
+.shelf-grid{display:grid;grid-template-columns:repeat(8,1fr);direction:rtl;transform:rotate(180deg);gap:4px;aspect-ratio:8/9;grid-template-rows:repeat(9,1fr);background:linear-gradient(90deg,#d7dad1 1px,transparent 1px) 0 0 / 12.5% 100%}
+.shelf-grid i{background:#3a4539}
+.cold-link{display:block;margin:24px 0;font-weight:600;font-size:16px}
+article table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:26px 0}
+article :is(td,th){padding:14px 5px;border-bottom:1px solid var(--rule);text-align:right}
+article :is(td,th):first-child{text-align:left}
+.bill,.model{padding:26px 30px;background:#eef0ea;font-variant-numeric:tabular-nums;margin:32px 0}
+.bill div,.model label{display:flex;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 0}
+.bill div:nth-child(4),.bill div:last-child,.total,.model p{border-top:1px solid #b7bfb1;font-weight:600}
+.bill b{white-space:nowrap}
+.model h3{font-size:21px;margin:0 0 16px}
+.model label{flex-wrap:wrap;font-size:16px}
+.model output{font-weight:600}
+.model input{width:100%;margin:6px 0;accent-color:#394635}
+.model p,.total{margin:16px 0 10px;padding-top:14px}
+.model select,.model button{color:inherit;font:inherit;border:1px solid #b8beb4;border-radius:3px;padding:6px;background:#fafaf7;max-width:100%;cursor:pointer}
+.model button{font-size:14px}
+.total strong{display:block;font:600 32px/1.6 system-ui}
+@media(max-width:760px){.cold-head{grid-template-columns:1fr;gap:32px;padding:38px 0}.shelves{max-width:350px;width:100%;justify-self:center;padding:18px 26px}.model,.bill{padding:17px;font-size:15px}.model label{font-size:15px}article table{font-size:clamp(11px,3.25vw,15px)}article :is(td,th){padding:12px 2px}.model select{width:100%}}
+@media print{.shelves{print-color-adjust:exact}.cold-head{page-break-after:avoid}.guided,.bill,.model{break-inside:avoid}}
